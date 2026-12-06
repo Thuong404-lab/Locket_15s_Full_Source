@@ -24,7 +24,17 @@ function setHeaderValue(e, a, d) {
     e[name] = d;
 }
 
-var modifiedHeaders = Object.assign({}, $request.headers || {});
+if (
+    typeof $request !== "undefined" &&
+    $request &&
+    typeof $request.url === "string" &&
+    /\/subscribers\/[^/?]+\/(?:offerings|attributes|adservices_attribution|aliases)(?:\?|$)/i.test($request.url)
+) {
+    $done({});
+    return;
+}
+
+var modifiedHeaders = Object.assign({}, ($request && $request.headers) || {});
 
 // Strip conditional caching headers so RevenueCat server returns 200 OK with full payload instead of 304 Not Modified
 Object.keys(modifiedHeaders).forEach(function (key) {

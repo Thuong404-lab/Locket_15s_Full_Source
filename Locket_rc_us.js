@@ -43,11 +43,15 @@ function rewriteConfigRequest() {
     // Returning only headers preserves the original bytes and encoding headers.
     var headers = Object.assign({}, $request.headers || {});
     var removedETag = false;
+    var forcedIdentity = false;
     Object.keys(headers).forEach(function (key) {
         var lower = key.toLowerCase();
         if (lower === "if-none-match" || lower === "if-modified-since") {
             delete headers[key];
             removedETag = true;
+        } else if (lower === "accept-encoding" && typeof headers[key] === "string" && headers[key].toLowerCase().trim() !== "identity") {
+            headers[key] = "identity";
+            forcedIdentity = true;
         }
     });
     var decoded;
@@ -74,7 +78,7 @@ function rewriteConfigRequest() {
         notifyDiagnostic("rewritten", "Đã bắt được lượt tải Remote Config và yêu cầu cấu hình đầy đủ. Chưa xác nhận phản hồi hoặc giao diện Locket.");
         return { body: JSON.stringify(body), headers: headers };
     }
-    if (removedETag) {
+    if (removedETag || forcedIdentity) {
         if (typeof console !== "undefined" && typeof console.log === "function") {
             console.log("[Locket RC v13] request headers rewritten: conditional ETag removed; original body preserved");
         }

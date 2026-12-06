@@ -123,7 +123,7 @@
             if (/caption|^overlay/.test(key)) return "captions";
             if (/^widget_|^android_widget_/.test(key)) return "widget";
             if (/^cdn_|^storage_bucket|cache|^use_doc_dir_for_image_cache$|^timestamp_based_history_fetches$|^get_latest_moment|^fetch_|^refresh_interval$|^firestore_refresh|^keychain_access_retries$/.test(key)) return "network";
-            if (/friend|celebrity|moment_views|moment_reactions|chat|conversation|typing|unsend|reply|messages|^groups|^group_|contacts|^rollcall|^calendar|^time_travel|yearbook|birthday|^memory_|^share_history|^streak|^catch_up/.test(key)) return "social";
+            if (/friend|celebrity|moment_views|moment_reactions|chat|conversation|typing|unsend|reply|messages|^groups|^group_|contacts|^rollcall|^calendar|^time_travel|yearbook|birthday|^memory_|^share_history|^streak|^catch_up|^privacy_mode|^app_privacy_mode/.test(key)) return "social";
             if (/^paywall_presentation_config$|^app_icon|^profile_|^custom_profile_pics$|^lunar_|^journal_|^activity_bar_|^live_activity|^register_live_activity|^notification_|^prompt_notification|^qr_code_/.test(key)) return "appearance";
             return "other";
         }
@@ -407,6 +407,11 @@
             private_mode_enabled: "true",
             enable_private_mode: "true",
             is_private_mode_enabled: "true",
+            app_privacy_mode: "true",
+            app_privacy_mode_enabled: "true",
+            privacy_mode_enabled: "true",
+            privacy_modes_enabled: "true",
+            privacy_modes: "true",
             viewer_mode: "true",
             viewer_mode_enabled: "true",
             enable_viewer_mode: "true",
@@ -921,13 +926,14 @@
             hash = (hash + (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24)) >>> 0;
         }
         var responseHeaders = Object.assign({}, ($response && $response.headers) || {});
-        var hasContentType = false;
+        var hasJsonContentType = false;
         Object.keys(responseHeaders).forEach(function (key) {
             var lower = key.toLowerCase();
             if (
                 lower === "etag" ||
                 lower === "content-encoding" ||
                 lower === "content-length" ||
+                lower === "transfer-encoding" ||
                 lower === "cache-control" ||
                 lower === "expires" ||
                 lower === "pragma" ||
@@ -935,12 +941,16 @@
             ) {
                 delete responseHeaders[key];
             } else if (lower === "content-type") {
-                hasContentType = true;
+                if (typeof responseHeaders[key] === "string" && responseHeaders[key].toLowerCase().indexOf("json") >= 0) {
+                    hasJsonContentType = true;
+                } else {
+                    delete responseHeaders[key];
+                }
             }
         });
         responseHeaders.etag = '"locket-v13-' + hash.toString(16) + '"';
         responseHeaders["cache-control"] = "no-store";
-        if (!hasContentType) {
+        if (!hasJsonContentType) {
             responseHeaders["content-type"] = "application/json; charset=utf-8";
         }
         details.push("config-tag=" + hash.toString(16));

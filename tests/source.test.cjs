@@ -42,7 +42,7 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=(?:23|24|25)(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=(?:23|24|25|26)(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
     const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}' };
@@ -891,6 +891,81 @@ test('camera roll video upload flags belong to camera group', () => {
   });
   assert.equal(entries.longer_camera_roll_videos_enabled, 'true');
   assert.equal(entries.internal_camera_roll_video_upload_enabled, 'true');
+});
+
+test('RevenueCat passes through offerings/attributes/aliases and tightened config regex excludes them', () => {
+  const moduleText = read('Locket_15s.sgmodule');
+  const patternLine = moduleText.split(/\r?\n/).find((l) => l.startsWith('revenuecat ='));
+  const pattern = new RegExp(patternLine.match(/pattern=([^,\s]+)/)[1]);
+  assert.ok(pattern.test('https://api.revenuecat.com/v1/receipts'));
+  assert.ok(pattern.test('https://api.revenuecat.com/v1/subscribers/$RCAnonymousID:abc123'));
+  assert.ok(pattern.test('https://api.rc-backup.com:443/v1/subscribers/identify?foo=1'));
+  assert.ok(!pattern.test('https://api.revenuecat.com/v1/subscribers/abc123/offerings'));
+  assert.ok(!pattern.test('https://api.revenuecat.com/v1/subscribers/abc123/attributes'));
+
+  for (const url of [
+    'https://api.revenuecat.com/v1/subscribers/abc123/offerings',
+    'https://api.revenuecat.com/v1/subscribers/abc123/attributes',
+    'https://api.revenuecat.com/v1/subscribers/abc123/adservices_attribution',
+  ]) {
+    assert.deepEqual(execute('Locket.js', { url, body: '{"offerings":[]}' }), {});
+    assert.deepEqual(execute('del_header.js', { url, headers: { 'X-RevenueCat-ETag': 'keep' } }), {});
+  }
+});
+
+test('RevenueCat 304/empty fallback includes required CustomerInfo fields and strips ETag/signature/non-JSON content-type', () => {
+  const output = execute('Locket.js', {
+    url: 'https://api.revenuecat.com/v1/subscribers/abc123',
+    headers: { 'User-Agent': 'Locket/2.76.0 (iPhone; iOS 18.2)' },
+    responseStatus: 304,
+    body: '',
+    responseHeaders: {
+      'X-RevenueCat-ETag': 'stale-rc-etag',
+      'X-RevenueCat-Signature': 'stale-sig',
+      'Content-Type': 'text/html',
+      'Transfer-Encoding': 'chunked',
+    },
+  });
+  assert.equal(output.status, 200);
+  assert.equal(output.headers['X-RevenueCat-ETag'], undefined);
+  assert.equal(output.headers['X-RevenueCat-Signature'], undefined);
+  assert.equal(output.headers['Transfer-Encoding'], undefined);
+  assert.equal(output.headers['content-type'], 'application/json; charset=utf-8');
+  const parsed = JSON.parse(output.body);
+  assert.equal(typeof parsed.request_date, 'string');
+  assert.equal(typeof parsed.request_date_ms, 'number');
+  assert.equal(typeof parsed.subscriber.first_seen, 'string');
+  assert.equal(typeof parsed.subscriber.last_seen, 'string');
+  assert.ok(parsed.subscriber.subscriptions['com.locket02.premium.weekly']);
+  assert.ok(parsed.subscriber.subscriptions['com.locket02.premium.yearly.v2']);
+  assert.ok(parsed.subscriber.entitlements.Gold);
+});
+
+test('Remote Config replaces non-JSON upstream content-type and Locket_rc_us forces identity Accept-Encoding when present', () => {
+  const rcOutput = execute('Locket_Unlocked_Clean.js', {
+    responseStatus: 502,
+    body: '<html>Bad Gateway</html>',
+    responseHeaders: { 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked' },
+  });
+  assert.equal(rcOutput.status, 200);
+  assert.equal(rcOutput.headers['content-type'], 'application/json; charset=utf-8');
+  assert.equal(rcOutput.headers['Transfer-Encoding'], undefined);
+
+  const usOutput = execute('Locket_rc_us.js', {
+    headers: { 'Accept-Encoding': 'gzip, deflate, br', Authorization: 'mock-auth' },
+    requestBody: '\u001f\u008bopaque-gzip',
+  });
+  assert.deepEqual(usOutput, {
+    headers: { 'Accept-Encoding': 'identity', Authorization: 'mock-auth' },
+  });
+});
+
+test('Remote Config includes Locket 2.76.0 privacy mode flags under social group', () => {
+  const { entries } = remoteConfig({
+    options: { captions: false, camera: false, audio: false, widget: false, network: false, social: true, appearance: false, other: false }
+  });
+  assert.equal(entries.app_privacy_mode_enabled, 'true');
+  assert.equal(entries.privacy_modes_enabled, 'true');
 });
 
 
