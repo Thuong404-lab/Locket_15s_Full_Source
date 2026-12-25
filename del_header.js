@@ -36,23 +36,26 @@ if (
 
 var modifiedHeaders = Object.assign({}, ($request && $request.headers) || {});
 
-// Strip conditional caching headers so RevenueCat server returns 200 OK with full payload instead of 304 Not Modified
+// Strip conditional caching, ETag, and spoofed CDN/IP headers so RevenueCat
+// returns 200 OK with full payload without triggering Cloudflare/WAF rejection.
 Object.keys(modifiedHeaders).forEach(function (key) {
     var lower = key.toLowerCase();
-    if (lower === "if-none-match" || lower === "if-modified-since") {
+    if (
+        lower === "if-none-match" ||
+        lower === "if-modified-since" ||
+        lower === "x-revenuecat-etag" ||
+        lower === "x-forwarded-for" ||
+        lower === "cf-connecting-ip" ||
+        lower === "true-client-ip" ||
+        lower === "fastly-client-ip" ||
+        lower === "x-real-ip" ||
+        lower === "cf-ipcountry"
+    ) {
         delete modifiedHeaders[key];
     }
 });
 
-setHeaderValue(modifiedHeaders, "X-RevenueCat-ETag", "");
 setHeaderValue(modifiedHeaders, "Accept-Encoding", "identity");
-
-setHeaderValue(modifiedHeaders, "X-Forwarded-For", "8.8.8.8");
-setHeaderValue(modifiedHeaders, "CF-Connecting-IP", "8.8.8.8");
-setHeaderValue(modifiedHeaders, "True-Client-IP", "8.8.8.8");
-setHeaderValue(modifiedHeaders, "Fastly-Client-IP", "8.8.8.8");
-setHeaderValue(modifiedHeaders, "X-Real-IP", "8.8.8.8");
-setHeaderValue(modifiedHeaders, "CF-IPCountry", "US");
 
 $done({ headers: modifiedHeaders });
 

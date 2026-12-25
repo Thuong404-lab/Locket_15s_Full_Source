@@ -35,8 +35,9 @@ function rewriteRevenueCatResponse() {
   const uaKey = Object.keys(headers).find(key => key.toLowerCase() === 'user-agent');
   const ua = (uaKey && typeof headers[uaKey] === 'string' && headers[uaKey].trim() !== '') ? headers[uaKey] : 'Locket';
 
-  const fallbackDateIso = '2026-12-07T00:00:00Z';
-  const fallbackDateMs = 1796601600000;
+  const nowMs = Date.now();
+  const fallbackDateIso = new Date(nowMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const fallbackDateMs = nowMs;
   function createDefaultResponse() {
     return {
       request_date: fallbackDateIso,
@@ -110,7 +111,6 @@ function rewriteRevenueCatResponse() {
     obj.subscriber.original_application_version = '1.0';
   }
 
-  obj.Attention = 'Congratulations! Please do not sell or share it with others!';
   const locket02 = {
     is_sandbox: false,
     ownership_type: 'PURCHASED',

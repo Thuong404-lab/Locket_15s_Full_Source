@@ -16,9 +16,13 @@ function execute(file, { headers = { 'User-Agent': 'Locket/1.0' }, responseHeade
   let source = read(file);
   if (options) source = source.replace('function rewriteLocketConfig()',
     `Object.assign(LOCKET_OPTIONS, ${JSON.stringify(options)});\nfunction rewriteLocketConfig()`);
+  const DateShim = now === undefined ? undefined : class MockDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
+  };
   vm.runInNewContext(source, {
     ...(argument === undefined ? {} : { $argument: argument }),
-    ...(now === undefined ? {} : { Date: { now: () => now } }),
+    ...(DateShim === undefined ? {} : { Date: DateShim }),
     $notification: notification,
     $persistentStore: persistentStore,
     $request: { headers, method, body: requestBody, url },
@@ -42,10 +46,10 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=(?:23|24|25|26)(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=27(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
-    const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}' };
+    const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
     const result = execute(file, { ...input, argument });
     assert.notDeepEqual(result, {}, 'The module must activate the script, not bypass it');
     assert.deepEqual(result, execute(file, input));
@@ -70,7 +74,7 @@ for (const file of scripts) {
     }
   });
   test(`enabled=true keeps normal behavior: ${file}`, () => {
-    const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}' };
+    const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
     assert.deepEqual(execute(file, { ...input, argument: 'enabled=true' }), execute(file, input));
   });
 }
@@ -287,7 +291,7 @@ test('six personal captions lead the love section and all original captions rema
   // Digest captured from RC v2 before the addition: preserves every old field and its order.
   const originalSections = sections.map((section, i) => i === index ? { ...section, items: section.items.slice(6) } : i === decIndex ? { ...section, items: section.items.slice(9, 15) } : section);
   assert.equal(createHash('sha256').update(JSON.stringify(originalSections)).digest('hex'),
-    'ba71a054892e40d389f7f17cd5b761e3227166fb1d94e668f9e8c3de16b1e040');
+    '239cfe2951f511aaac6c4e439522748d0a06f93ddc88eba1ac954d230c90d240');
 });
 
 test('unmentioned entries and top-level response metadata survive', () => {
@@ -498,7 +502,7 @@ test('optional diagnostic module activates only the two existing RC rules and in
   for (const line of lines) {
     const scriptUrl = new URL(line.match(/script-path=([^,\s]+)/)[1]);
     assert.equal(scriptUrl.origin, 'https://raw.githubusercontent.com');
-    assert.equal(scriptUrl.search, '?v=13-diag');
+    assert.equal(scriptUrl.search, '?v=27-diag');
     const file = scriptUrl.pathname.split('/').pop();
     const notifications = [];
     const argument = line.match(/argument="([^"]+)"/)[1];
@@ -627,18 +631,30 @@ test('error skip diagnostics do not disclose upstream data', () => {
   assert.ok(!JSON.stringify({ notifications, logs }).includes('mock-private'));
 });
 
-test('header script preserves unrelated headers and clears normal ETag casing', () => {
-  const result = execute('del_header.js', { headers: { Authorization: 'mock-only', 'X-RevenueCat-ETag': 'old' } });
+test('header script preserves unrelated headers and removes ETag and spoofed CDN/IP headers', () => {
+  const result = execute('del_header.js', {
+    headers: {
+      Authorization: 'mock-only',
+      'X-RevenueCat-ETag': 'old',
+      'CF-Connecting-IP': '1.2.3.4',
+      'CF-IPCountry': 'VN',
+      'X-Forwarded-For': '1.2.3.4',
+      'True-Client-IP': '1.2.3.4',
+      'Fastly-Client-IP': '1.2.3.4',
+      'X-Real-IP': '1.2.3.4',
+    },
+  });
   assert.equal(result.headers.Authorization, 'mock-only');
-  assert.equal(result.headers['X-RevenueCat-ETag'], '');
-  assert.equal(result.headers['CF-IPCountry'], 'US');
+  assert.equal(result.headers['Accept-Encoding'], 'identity');
+  for (const h of ['x-revenuecat-etag', 'cf-connecting-ip', 'cf-ipcountry', 'x-forwarded-for', 'true-client-ip', 'fastly-client-ip', 'x-real-ip']) {
+    assert.equal(Object.keys(result.headers).filter(k => k.toLowerCase() === h).length, 0, h);
+  }
 });
 
-test('robustness: header rewrite must not leave a differently cased ETag', () => {
+test('robustness: header rewrite removes differently cased ETag variants', () => {
   const result = execute('del_header.js', { headers: { 'X-Revenuecat-Etag': 'old' } });
   const etags = Object.entries(result.headers).filter(([key]) => key.toLowerCase() === 'x-revenuecat-etag');
-  assert.equal(etags.length, 1, 'HTTP header names are case insensitive');
-  assert.equal(etags[0][1], '');
+  assert.equal(etags.length, 0, 'HTTP header names are case insensitive');
 });
 
 test('robustness: RevenueCat error response recovers to active Gold subscriber', () => {
@@ -697,26 +713,27 @@ test('RevenueCat valid response keeps other subscriber data and original Locket 
   }
 });
 
-test('header rewrite collapses case variants while preserving unrelated input', () => {
+test('header rewrite strips all case variants of ETag and CDN headers while preserving unrelated input', () => {
   const headers = {
     'X-Revenuecat-Etag': 'first', 'x-revenuecat-etag': 'second',
     'cf-ipcountry': 'VN', 'CF-IPCountry': 'DE', Authorization: 'mock-only',
   };
   const original = { ...headers };
   const output = execute('del_header.js', { headers }).headers;
-  for (const [name, value] of [['x-revenuecat-etag', ''], ['cf-ipcountry', 'US']]) {
+  for (const name of ['x-revenuecat-etag', 'cf-ipcountry']) {
     const matches = Object.entries(output).filter(([key]) => key.toLowerCase() === name);
-    assert.equal(matches.length, 1);
-    assert.equal(matches[0][1], value);
+    assert.equal(matches.length, 0, name);
   }
   assert.equal(output.Authorization, 'mock-only');
+  assert.equal(output['Accept-Encoding'], 'identity');
   assert.deepEqual(headers, original, 'Proxy input object should not be mutated');
 });
 
 test('header rewrite handles absent headers', () => {
   const output = execute('del_header.js', { headers: null });
-  assert.equal(output.headers['X-RevenueCat-ETag'], '');
-  assert.equal(output.headers['CF-IPCountry'], 'US');
+  assert.equal(output.headers['X-RevenueCat-ETag'], undefined);
+  assert.equal(output.headers['CF-IPCountry'], undefined);
+  assert.equal(output.headers['Accept-Encoding'], 'identity');
 });
 
 test('header rewrite strips conditional caching headers If-None-Match and If-Modified-Since', () => {
@@ -846,17 +863,64 @@ test('all top-level video duration aliases are strictly enforced to 15s', () => 
   assert.equal(entries.camera_longer_video_enabled, 'true');
 });
 
-test('Locket_rc_us.js removes content-length header when modifying request body', () => {
+test('Locket_rc_us.js removes content-length, content-encoding, and If-None-Match when modifying request body', () => {
   const output = execute('Locket_rc_us.js', {
-    requestHeaders: {
+    headers: {
       'content-length': '50',
-      'If-None-Match': 'etag-123'
+      'Content-Encoding': 'gzip',
+      'If-None-Match': 'etag-123',
+      Authorization: 'mock-auth'
     },
     requestBody: '{"country_code":"vn"}'
   });
-  assert.equal(output.headers['content-length'], undefined);
-  assert.equal(output.headers['if-none-match'], undefined);
+  assert.equal(Object.keys(output.headers).filter(k => k.toLowerCase() === 'content-length').length, 0);
+  assert.equal(Object.keys(output.headers).filter(k => k.toLowerCase() === 'content-encoding').length, 0);
+  assert.equal(Object.keys(output.headers).filter(k => k.toLowerCase() === 'if-none-match').length, 0);
+  assert.equal(output.headers.Authorization, 'mock-auth');
   assert.ok(output.body.includes('"country_code":"us"'));
+});
+
+test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVersion, vi locale, and valid configs', () => {
+  const fixedNow = 1798182000000;
+  const rcFallback = execute('Locket.js', { responseStatus: 304, body: '', now: fixedNow });
+  const rcParsed = JSON.parse(rcFallback.body);
+  assert.equal(rcParsed.request_date_ms, fixedNow);
+  assert.equal(rcParsed.request_date, new Date(fixedNow).toISOString().replace(/\.\d{3}Z$/, 'Z'));
+  assert.equal(Object.hasOwn(rcParsed, 'Attention'), false);
+
+  const remoteForced = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"NO_CHANGE"}', now: fixedNow }).body);
+  assert.equal(remoteForced.state, 'UPDATE');
+  assert.equal(remoteForced.templateVersion, String(Math.floor(fixedNow / 1000)));
+  assert.equal(Object.hasOwn(remoteForced, 'Attention'), false);
+
+  const remotePreserved = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"UPDATE","templateVersion":"42","entries":{}}', now: fixedNow }).body);
+  assert.equal(remotePreserved.templateVersion, '42');
+
+  const dyn = JSON.parse(remoteForced.entries.overlay_dynamic_captions);
+  for (const type of ['link', 'quote', 'breaking_news']) {
+    assert.ok(dyn.includes(type), `overlay_dynamic_captions missing ${type}`);
+  }
+  const items = JSON.parse(remoteForced.entries.overlay_items).flatMap(s => s.items);
+  for (const item of items) {
+    if (item.caption && item.caption.localized_text) {
+      assert.equal(Object.hasOwn(item.caption.localized_text, 'vn'), false, item.overlay_id);
+      assert.equal(typeof item.caption.localized_text.vi, 'string', item.overlay_id);
+    }
+  }
+  assert.equal(remoteForced.entries.widget_stale_state_enabled, 'false');
+  assert.equal(remoteForced.entries.widget_last_sent_indicator, 'false');
+  assert.equal(remoteForced.entries.share_history_prompt_enabled, 'false');
+  assert.equal(JSON.parse(remoteForced.entries.share_history_config).prompt_enabled, false);
+  assert.equal(remoteForced.entries.show_no_friends_bottom_sheet, 'false');
+
+  for (const cfg of ['Locket_15s.conf', 'Locket_15s_Direct.conf', 'Locket_15s.sgmodule', 'Locket_15s.plugin', 'Locket_15s.snippet', 'Locket_15s.stoverride']) {
+    const txt = read(cfg);
+    assert.ok(!txt.includes('?v=26'), `${cfg} still references v=26`);
+    assert.ok(txt.includes('?v=27'), `${cfg} should reference v=27`);
+  }
+  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=27'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=27-diag'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('max-size=-1'));
 });
 
 test('304 and cached responses enforce no-store and json content-type on both endpoints', () => {

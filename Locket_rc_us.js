@@ -67,7 +67,7 @@ function rewriteConfigRequest() {
         body.time_zone = "America/New_York";
         Object.keys(headers).forEach(function (key) {
             var lower = key.toLowerCase();
-            if (lower === "content-length") {
+            if (lower === "content-length" || lower === "content-encoding") {
                 delete headers[key];
             }
         });
