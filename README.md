@@ -23,3 +23,6 @@
 - Một số chức năng phụ thuộc vào Firebase Remote Config, máy chủ Locket và cấu hình MITM.
 - Các thay đổi phía client không cấp thuê bao Gold chính thức.
 - Shadowrocket cần duy trì hoạt động để thực hiện rewrite dữ liệu.
+
+## Giấy phép
+Phát hành theo [giấy phép MIT](LICENSE).
