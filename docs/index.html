@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket 15s Full Source — Reference Documentation (v28)</title>
+  <meta name="description" content="Tài liệu kỹ thuật tham khảo cho Locket 15s Full Source v28 (Shadowrocket, Quantumult X, Loon, Stash, Firebase Remote Config, RevenueCat)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236db33f'/%3E%3Cpath d='M16 7l7 4v10l-7 4-7-4V11l7-4zm0 4.2l-3.5 2v5.6l3.5 2 3.5-2v-5.6L16 11.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navbar-height: 3.5rem;
+      --sidebar-width: 272px;
+      --toc-width: 224px;
+      --brand: #6db33f;
+      --brand-dark: #4f8a2b;
+      --brand-soft: rgba(109, 179, 63, 0.11);
+      --brand-border: rgba(109, 179, 63, 0.35);
+
+      --bg: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-code: #f4f6f8;
+      --bg-code-header: #ebeff3;
+      --bg-nav: #f8f9fa;
+      --bg-card: #ffffff;
+      --bg-overlay: rgba(15, 23, 42, 0.45);
+
+      --text: #1b2229;
+      --text-muted: #52606d;
+      --text-subtle: #7b8794;
+      --border: #e1e5ea;
+      --border-strong: #cbd2d9;
+      --link: #0b6b43;
+      --link-hover: #084d30;
+
+      --note-bg: #eff6ff;
+      --note-border: #2563eb;
+      --tip-bg: #f0fdf4;
+      --tip-border: #16a34a;
+      --important-bg: #faf5ff;
+      --important-border: #7c3aed;
+      --warning-bg: #fffbeb;
+      --warning-border: #d97706;
+      --caution-bg: #fef2f2;
+      --caution-border: #dc2626;
+
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.2);
+
+      --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #161b22;
+      --bg-subtle: #1c222b;
+      --bg-code: #0d1117;
+      --bg-code-header: #161b22;
+      --bg-nav: #13181f;
+      --bg-card: #1b212a;
+      --bg-overlay: rgba(0, 0, 0, 0.65);
+
+      --text: #e6edf3;
+      --text-muted: #9aa6b2;
+      --text-subtle: #768390;
+      --border: #2d3540;
+      --border-strong: #3f4a57;
+      --link: #80ea6e;
+      --link-hover: #a5f396;
+      --brand: #80ea6e;
+      --brand-dark: #6db33f;
+      --brand-soft: rgba(128, 234, 110, 0.12);
+      --brand-border: rgba(128, 234, 110, 0.32);
+
+      --note-bg: rgba(37, 99, 235, 0.12);
+      --note-border: #60a5fa;
+      --tip-bg: rgba(22, 163, 74, 0.12);
+      --tip-border: #4ade80;
+      --important-bg: rgba(124, 58, 237, 0.14);
+      --important-border: #a78bfa;
+      --warning-bg: rgba(217, 119, 6, 0.13);
+      --warning-border: #fbbf24;
+      --caution-bg: rgba(220, 38, 38, 0.13);
+      --caution-border: #f87171;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--navbar-height) + 1.5rem);
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+
+    code, pre, kbd { font-family: var(--font-mono); }
+
+    /* Top Navbar (Spring Antora style) */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--navbar-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      z-index: 40;
+      gap: 0.75rem;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: var(--text); }
+    .brand .ref { font-weight: 400; color: var(--text-muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-left: 1rem;
+    }
+    .nav-links a {
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      min-width: 190px;
+      justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+    .search-trigger:hover { border-color: var(--brand); color: var(--text); }
+    .search-trigger span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .kbd {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-subtle);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); text-decoration: none; }
+
+    /* Shell layout */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+      padding-top: var(--navbar-height);
+      min-height: 100vh;
+    }
+
+    /* Left Navigation Drawer */
+    .sidebar {
+      position: sticky;
+      top: var(--navbar-height);
+      height: calc(100vh - var(--navbar-height));
+      overflow-y: auto;
+      background: var(--bg-nav);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0 2rem;
+    }
+
+    .sidebar-header {
+      padding: 0 1rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+    .sidebar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--link);
+      border: 1px solid var(--brand-border);
+    }
+    .sidebar-sub {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-top: 0.25rem;
+    }
+
+    .nav-group { margin-bottom: 0.35rem; }
+    .nav-group-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: 0;
+      padding: 0.42rem 1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-group-btn:hover { color: var(--text); }
+    .nav-group-btn .chev { transition: transform 0.15s; font-size: 0.72rem; }
+    .nav-group.collapsed .nav-group-btn .chev { transform: rotate(-90deg); }
+    .nav-group.collapsed .nav-list { display: none; }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-list a {
+      display: block;
+      padding: 0.32rem 1rem 0.32rem 1.25rem;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      border-left: 3px solid transparent;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .nav-list a:hover {
+      background: rgba(109, 179, 63, 0.06);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-list a.active {
+      color: var(--link);
+      font-weight: 600;
+      background: var(--brand-soft);
+      border-left-color: var(--brand);
+    }
+
+    /* Main Content */
+    .content-wrap {
+      min-width: 0;
+      padding: 0 2.25rem 4rem;
+    }
+    .article {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .breadcrumbs { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--text-muted); }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0.25rem 0 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--brand);
+    }
+    .lead {
+      font-size: 1.07rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem;
+    }
+
+    section { margin-top: 2.75rem; scroll-margin-top: calc(var(--navbar-height) + 1.25rem); }
+
+    h2 {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    h2 .anchor, h3 .anchor {
+      color: var(--text-subtle);
+      font-weight: 400;
+      opacity: 0;
+      transition: opacity 0.15s;
+      font-size: 0.9em;
+    }
+    h2:hover .anchor, h3:hover .anchor { opacity: 1; text-decoration: none; color: var(--brand); }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    p { margin: 0 0 0.95rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    li { margin-bottom: 0.35rem; }
+
+    p code, li code, td code {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+      word-break: break-word;
+    }
+
+    /* Quick stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 6px;
+      padding: 0.85rem 0.95rem;
+    }
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Feature cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--brand); }
+    .card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+    /* Admonitions (Spring Antora style) */
+    .admonition {
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.1rem 0 1.35rem;
+      font-size: 0.92rem;
+    }
+    .admonition-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--note-border);
+      margin-bottom: 0.3rem;
+    }
+    .admonition p:last-child { margin-bottom: 0; }
+    .admonition.tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .admonition.tip .admonition-title { color: var(--tip-border); }
+    .admonition.important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .admonition.important .admonition-title { color: var(--important-border); }
+    .admonition.warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .admonition.warning .admonition-title { color: var(--warning-border); }
+    .admonition.caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .admonition.caution .admonition-title { color: var(--caution-border); }
+
+    /* Tabs for config files */
+    .tabs {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1.1rem 0 1.5rem;
+      background: var(--bg-card);
+    }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--border);
+      padding: 0 0.25rem;
+      gap: 0.1rem;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--link);
+      border-bottom-color: var(--brand);
+      background: var(--bg);
+    }
+    .tab-panel { display: none; padding: 0.9rem 1rem 1rem; }
+    .tab-panel.active { display: block; }
+    .tab-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .url-bar code {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 0.9rem 0 1.25rem;
+      background: var(--bg-code);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.75rem;
+      background: var(--bg-code-header);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .copy-btn:hover { border-color: var(--brand); color: var(--link); }
+    .copy-btn.copied { border-color: var(--tip-border); color: var(--tip-border); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th {
+      background: var(--bg-subtle);
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: rgba(109, 179, 63, 0.035); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+    .badge.green { background: var(--tip-bg); border-color: var(--tip-border); color: var(--tip-border); }
+    .badge.blue { background: var(--note-bg); border-color: var(--note-border); color: var(--note-border); }
+    .badge.amber { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-border); }
+
+    /* Diagram box */
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      margin: 1rem 0 1.35rem;
+      overflow-x: auto;
+    }
+    .diagram-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+    /* Interactive Caption Explorer */
+    .caption-toolbar {
+      display: flex;
+      gap: 0.6rem;
+      margin: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+    .caption-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .caption-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .accordion-head {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 0;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .accordion-head:hover { background: var(--brand-soft); }
+    .accordion-body { display: none; padding: 0.75rem 0.9rem; border-top: 1px solid var(--border); }
+    .accordion.open .accordion-body { display: block; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .cap-pill small { opacity: 0.8; font-weight: 500; font-size: 0.68rem; }
+
+    /* Chips */
+    .chip-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 1rem; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Right TOC */
+    .toc {
+      position: sticky;
+      top: var(--navbar-height);
+      height: calc(100vh - var(--navbar-height));
+      overflow-y: auto;
+      padding: 1.5rem 1rem 2rem;
+      border-left: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .toc-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 0.6rem;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin-bottom: 0.2rem; }
+    .toc a {
+      display: block;
+      padding: 0.24rem 0 0.24rem 0.7rem;
+      border-left: 2px solid transparent;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .toc a:hover { color: var(--text); text-decoration: none; }
+    .toc a.active { color: var(--link); border-left-color: var(--brand); font-weight: 600; }
+
+    /* Pagination & Footer */
+    .page-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: 60;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 10vh;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(600px, calc(100vw - 2rem));
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-input-wrap {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      gap: 0.6rem;
+    }
+    .modal-input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+    .search-item {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      color: var(--text);
+    }
+    .search-item:hover { background: var(--brand-soft); text-decoration: none; }
+    .search-item-title { font-weight: 600; font-size: 0.9rem; }
+    .search-item-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: 35;
+    }
+
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+      .toc { display: none; }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .menu-btn { display: inline-flex; }
+      .nav-links { display: none; }
+      .search-trigger { min-width: auto; }
+      .search-trigger .label-text, .search-trigger .kbd { display: none; }
+      .sidebar {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        width: min(300px, 85vw);
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        z-index: 38;
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .drawer-backdrop.open { display: block; }
+      .content-wrap { padding: 0 1.15rem 3rem; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-grid { grid-template-columns: minmax(0, 1fr); }
+      h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="brand" href="#overview">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#6db33f"/>
+          <path d="M16 6.5l8 4.6v9.8l-8 4.6-8-4.6v-9.8l8-4.6zm0 4.2l-4.2 2.4v5.8L16 21.3l4.2-2.4v-5.8L16 10.7z" fill="#fff"/>
+        </svg>
+        <span>Locket 15s <span class="ref">Reference</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#configurations">Configs</a>
+        <a href="#scripts">Scripts</a>
+        <a href="#captions">Captions</a>
+        <a href="#troubleshooting">Troubleshoot</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </div>
+    <div class="navbar-right">
+      <button class="search-trigger" id="searchBtn" aria-label="Tìm kiếm tài liệu">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span class="label-text">Search docs...</span>
+        </span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Đổi sáng/tối">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/Thuong404-lab/Locket_15s_Full_Source" target="_blank" rel="noopener" aria-label="GitHub Repository" title="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>Locket 15s Full Source</span>
+          <span class="version-pill">v28</span>
+        </div>
+        <div class="sidebar-sub">Target: Locket 2.76.0 · MITM Proxy Rules</div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button"><span>Getting Started</span><span class="chev">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#overview" class="active">Tổng quan</a></li>
+          <li><a href="#quickstart">Cài đặt nhanh</a></li>
+          <li><a href="#architecture">Kiến trúc luồng xử lý</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button"><span>Proxy Configurations</span><span class="chev">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#configurations">Tất cả định dạng cấu hình</a></li>
+          <li><a href="#mitm-hosts">Danh sách MITM &amp; Regex</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button"><span>Core Scripts</span><span class="chev">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#scripts">4 script chính</a></li>
+          <li><a href="#revenuecat">RevenueCat Rewrite</a></li>
+          <li><a href="#remote-config">Firebase Remote Config</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button"><span>Features &amp; Data</span><span class="chev">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#captions">Danh mục 280 Caption</a></li>
+          <li><a href="#music-captions">Nhạc &amp; Music Preview</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button"><span>Operations</span><span class="chev">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#diagnostics">Chẩn đoán &amp; Kiểm thử</a></li>
+          <li><a href="#troubleshooting">Khắc phục sự cố (3s / mất caption)</a></li>
+          <li><a href="#limitations">Giới hạn kỹ thuật</a></li>
+          <li><a href="#changelog">Lịch sử phiên bản (Changelog)</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content-wrap">
+      <article class="article">
+        <div class="toolbar">
+          <div class="breadcrumbs">
+            <a href="#overview">Locket 15s</a>
+            <span>/</span>
+            <a href="#overview">Reference</a>
+            <span>/</span>
+            <span>v28 Documentation</span>
+          </div>
+          <div>
+            <span class="badge green">86/86 tests pass</span>
+            <span class="badge">Updated 2026-12-27</span>
+          </div>
+        </div>
+
+        <section id="overview" style="margin-top:0">
+          <h1>Locket 15s Full Source</h1>
+          <p class="lead">
+            Tài liệu tham khảo kỹ thuật cho bộ cấu hình và script JavaScript rewrite HTTP/HTTPS nhằm mở rộng thời lượng quay video 15 giây, tùy chỉnh 280 caption theo 10 nhóm, cấu hình Camera/Thư viện HD và tương thích đa nền tảng proxy iOS (Shadowrocket, Quantumult X, Loon, Stash).
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val">v28</div>
+              <div class="stat-label">Phiên bản phát hành</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">280</div>
+              <div class="stat-label">Captions / 10 nhóm</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">236</div>
+              <div class="stat-label">Remote Config keys</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">86/86</div>
+              <div class="stat-label">Node.js mock tests</div>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title">🎬 Video 15s Camera &amp; Thư viện</div>
+              <p>Ghi đè đồng bộ các alias thời lượng (<code>gold_max_duration</code>, <code>max_duration</code>, <code>video_max_duration</code>, <code>camera_roll</code>) lên 15s kèm merge bảo toàn field gốc.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🎨 280 Caption Tiếng Việt</div>
+              <p>Tích hợp 10 chủ đề (Holiday, Decorative, Tình yêu, Gen Z, Meme, Bất ổn, Deadline, Daily, Chứng nhận) chuẩn mã ngôn ngữ <code>vi</code>.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🔀 Đa nền tảng Proxy</div>
+              <p>Hỗ trợ đồng thời Shadowrocket (<code>.conf</code>, <code>.sgmodule</code>), Quantumult X (<code>.snippet</code> với <code>HTTP/1.1 200 OK</code>), Loon (<code>.plugin</code>) và Stash (<code>.stoverride</code>).</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🛡️ Merge an toàn &amp; Resilience</div>
+              <p>Merge JSON gốc thay vì ghi đè toàn bộ object, xóa <code>content-encoding</code> khi sửa body, chuẩn hóa <code>countryCode</code>/<code>timeZone</code> và fallback 304.</p>
+            </div>
+          </div>
+
+          <div class="admonition important">
+            <div class="admonition-title">Important</div>
+            <p>Các script này chỉ điều chỉnh dữ liệu phía client thông qua proxy cục bộ (MITM). Chúng <strong>không</strong> cấp gói thuê bao Gold chính thức trên máy chủ và yêu cầu proxy (Shadowrocket / Quantumult X / Loon / Stash) luôn hoạt động kèm chứng chỉ MITM được tin cậy.</p>
+          </div>
+        </section>
+
+        <section id="quickstart">
+          <h2>Cài đặt nhanh <a class="anchor" href="#quickstart">#</a></h2>
+          <ol>
+            <li>Cài ứng dụng proxy iOS hỗ trợ script JS &amp; MITM (<strong>Shadowrocket</strong>, <strong>Quantumult X</strong>, <strong>Loon</strong>, hoặc <strong>Stash</strong>).</li>
+            <li>Chọn định dạng phù hợp trong mục <a href="#configurations">Proxy Configurations</a> và copy URL raw GitHub (đang trỏ phiên bản <code>?v=28</code>).</li>
+            <li>Tạo, cài đặt và bật <strong>tin cậy hoàn toàn chứng chỉ CA (MITM)</strong> trong <em>Cài đặt iOS → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</em>.</li>
+            <li>Bật HTTPS Decryption / MITM và chỉ giữ <strong>một</strong> bộ rule Locket hoạt động để tránh xung đột script.</li>
+            <li>Bật kết nối VPN/Proxy, <strong>đóng hẳn Locket (vuốt bỏ trong đa nhiệm)</strong> rồi mở lại để kích hoạt fetch Remote Config &amp; RevenueCat mới.</li>
+          </ol>
+
+          <div class="admonition tip">
+            <div class="admonition-title">Tip</div>
+            <p>Sau mỗi lần cập nhật phiên bản mới (ví dụ từ <code>v27</code> lên <code>v28</code>), hãy bấm <strong>Update / Reload</strong> trên config hoặc module trong app proxy để đảm bảo script không bị cache bản cũ.</p>
+          </div>
+        </section>
+
+        <section id="architecture">
+          <h2>Kiến trúc luồng xử lý <a class="anchor" href="#architecture">#</a></h2>
+          <p>Toàn bộ lưu lượng được xử lý theo 2 cặp Request/Response nhắm chính xác tới 3 hostname trong <code>[MITM]</code>; các lưu lượng khác (bao gồm <code>firebaseremoteconfigrealtime.googleapis.com</code>) đi thẳng không giải mã.</p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Architecture Diagram">
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#6db33f"/>
+                </marker>
+              </defs>
+              <!-- Client -->
+              <rect x="16" y="70" width="128" height="80" rx="8" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/>
+              <text x="80" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Locket iOS</text>
+              <text x="80" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">v2.76.0</text>
+              <text x="80" y="138" text-anchor="middle" font-size="10" fill="var(--text-subtle)">HTTPS / MITM</text>
+
+              <!-- Proxy box -->
+              <rect x="200" y="18" width="350" height="184" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-dasharray="5 3"/>
+              <text x="375" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--link)">Proxy Script Engine (v28)</text>
+
+              <!-- RC lane -->
+              <rect x="220" y="52" width="145" height="58" rx="6" fill="var(--bg)" stroke="var(--border-strong)"/>
+              <text x="292" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">del_header.js</text>
+              <text x="292" y="92" text-anchor="middle" font-size="10" fill="var(--text-muted)">Strip ETag &amp; CF-*</text>
+
+              <rect x="385" y="52" width="145" height="58" rx="6" fill="var(--bg)" stroke="var(--border-strong)"/>
+              <text x="457" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">Locket.js</text>
+              <text x="457" y="92" text-anchor="middle" font-size="10" fill="var(--text-muted)">Mock Gold + 200/QX</text>
+
+              <!-- Firebase lane -->
+              <rect x="220" y="128" width="145" height="58" rx="6" fill="var(--bg)" stroke="var(--border-strong)"/>
+              <text x="292" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">Locket_rc_us.js</text>
+              <text x="292" y="168" text-anchor="middle" font-size="10" fill="var(--text-muted)">US + strip CE/CL/ETag</text>
+
+              <rect x="385" y="128" width="145" height="58" rx="6" fill="var(--bg)" stroke="var(--border-strong)"/>
+              <text x="457" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">Locket_Unlocked_Clean.js</text>
+              <text x="457" y="168" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Merge JSON · 15s · 280 cap</text>
+
+              <!-- Upstreams -->
+              <rect x="606" y="48" width="138" height="64" rx="8" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <text x="675" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">RevenueCat API</text>
+              <text x="675" y="93" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">api.revenuecat.com</text>
+              <text x="675" y="105" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">api.rc-backup.com</text>
+
+              <rect x="606" y="126" width="138" height="64" rx="8" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <text x="675" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Firebase RC</text>
+              <text x="675" y="171" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">locket-4252a</text>
+              <text x="675" y="183" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">firebase:fetch</text>
+
+              <!-- Arrows -->
+              <line x1="144" y1="92" x2="218" y2="81" stroke="#6db33f" stroke-width="1.8" marker-end="url(#arrow)"/>
+              <line x1="144" y1="128" x2="218" y2="157" stroke="#6db33f" stroke-width="1.8" marker-end="url(#arrow)"/>
+              <line x1="365" y1="81" x2="383" y2="81" stroke="#6db33f" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="365" y1="157" x2="383" y2="157" stroke="#6db33f" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="530" y1="81" x2="604" y2="81" stroke="#6db33f" stroke-width="1.8" marker-end="url(#arrow)"/>
+              <line x1="530" y1="157" x2="604" y2="157" stroke="#6db33f" stroke-width="1.8" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+        </section>
+
+        <section id="configurations">
+          <h2>Proxy Configurations <a class="anchor" href="#configurations">#</a></h2>
+          <p>Chọn tab tương ứng với ứng dụng proxy bạn đang dùng để sao chép URL trực tiếp hoặc xem toàn bộ nội dung cấu hình <code>v28</code>.</p>
+
+          <div class="tabs" id="configTabs">
+            <div class="tablist" role="tablist">
+              <button class="tab-btn active" role="tab" data-tab="conf" type="button">Shadowrocket .conf</button><button class="tab-btn" role="tab" data-tab="direct" type="button">Direct .conf</button><button class="tab-btn" role="tab" data-tab="sgmodule" type="button">Shadowrocket .sgmodule</button><button class="tab-btn" role="tab" data-tab="plugin" type="button">Loon .plugin</button><button class="tab-btn" role="tab" data-tab="snippet" type="button">Quantumult X .snippet</button><button class="tab-btn" role="tab" data-tab="stoverride" type="button">Stash .stoverride</button>
+            </div>
+            
+            <div class="tab-panel active" data-panel="conf">
+              <div class="tab-meta">
+                <span><strong>Locket_15s.conf</strong> — Profile DIRECT hoàn chỉnh không cần VPS. Bật HTTPS Decryption/MITM và cài chứng chỉ trên thiết bị.</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.conf</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.conf">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s.conf</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-conf">Copy</button>
+                </div>
+                <pre id="code-conf"># Locket v28 - DIRECT profile for testing without a VPS.
+# Author: Nguyen Tien Thuong
+# Keep Shadowrocket running; select configuration/rule routing.
+# Generate/install/trust your own MITM certificate on this device.
+# This profile contains no certificate, private key, or proxy credentials.
+# Updated for Locket 2.76.0; device behavior should be verified on device.
+
+[General]
+
+[Rule]
+FINAL,DIRECT
+
+[Script]
+revenuecat = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+deleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$), requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28, timeout=10, argument=&quot;enabled=true&quot;
+
+[MITM]
+enable = true
+hostname = api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com</pre>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="direct">
+              <div class="tab-meta">
+                <span><strong>Locket_15s_Direct.conf</strong> — Tương đương Locket_15s.conf (LF), tuyến FINAL,DIRECT.</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s_Direct.conf</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s_Direct.conf">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s_Direct.conf</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-direct">Copy</button>
+                </div>
+                <pre id="code-direct"># Locket v28 - DIRECT profile for testing without a VPS.
+# Author: Nguyen Tien Thuong
+# Keep Shadowrocket running; select configuration/rule routing.
+# Generate/install/trust your own MITM certificate on this device.
+# This profile contains no certificate, private key, or proxy credentials.
+# Updated for Locket 2.76.0; device behavior should be verified on device.
+
+[General]
+
+[Rule]
+FINAL,DIRECT
+
+[Script]
+revenuecat = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+deleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$), requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28, timeout=10, argument=&quot;enabled=true&quot;
+
+[MITM]
+enable = true
+hostname = api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com</pre>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="sgmodule">
+              <div class="tab-meta">
+                <span><strong>Locket_15s.sgmodule</strong> — Module gắn vào profile Shadowrocket/Surge hiện có (không ghi đè Rule/Proxy).</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.sgmodule</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.sgmodule">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s.sgmodule</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-sgmodule">Copy</button>
+                </div>
+                <pre id="code-sgmodule">#!name=Locket 15s VIP - v28 Enforce 15s, Full Captions &amp; Gallery Video (HD Quality)
+# Author: Nguyen Tien Thuong
+#!desc=Loads four scripts from the public Thuong404-lab/Locket_15s_Full_Source GitHub repository. Enforces Gold, 15s camera/gallery video and 280 captions with HD quality (Locket 2.76.0).
+
+[Script]
+revenuecat = type=http-response, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+deleteHeader = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28, requires-body=true, max-size=-1, timeout=60, argument=&quot;enabled=true&quot;
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$), requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28, timeout=10, argument=&quot;enabled=true&quot;
+
+[MITM]
+hostname = api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com</pre>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="plugin">
+              <div class="tab-meta">
+                <span><strong>Locket_15s.plugin</strong> — Cấu hình Plugin dành cho ứng dụng Loon.</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.plugin</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.plugin">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s.plugin</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-plugin">Copy</button>
+                </div>
+                <pre id="code-plugin">#!name = Locket 15s VIP - v28
+#!desc = Mở khóa Locket Gold, video 15s camera và thư viện, 280 caption &amp; hình ảnh chất lượng HD cho Locket Widget (2.76.0).
+#!author = Nguyen Tien Thuong
+#!date = 2026-12-27
+
+[Script]
+http-request ^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$ script-path = https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28, timeout = 60, tag = Locket Delete Header
+http-response ^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$ script-path = https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28, requires-body = true, timeout = 60, tag = Locket RevenueCat Gold
+http-request ^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$) script-path = https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28, requires-body = true, timeout = 10, tag = Locket RC Fetch US
+http-response ^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+ script-path = https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28, requires-body = true, timeout = 60, tag = Locket Remote Config 15s
+
+[Mitm]
+hostname = api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com</pre>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="snippet">
+              <div class="tab-meta">
+                <span><strong>Locket_15s.snippet</strong> — Rewrite snippet cho Quantumult X (đã dùng script-request-body &amp; status HTTP/1.1 200 OK).</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.snippet</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.snippet">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s.snippet</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-snippet">Copy</button>
+                </div>
+                <pre id="code-snippet"># Locket 15s VIP - Quantumult X Snippet
+# Author: Nguyen Tien Thuong
+# Mở khóa Locket Gold, video 15s camera và thư viện, 280 caption &amp; hình ảnh chất lượng HD
+
+[rewrite_local]
+^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$ url script-request-header https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28
+^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28
+^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$) url script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28
+^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+ url script-response-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28
+
+[mitm]
+hostname = api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com</pre>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="stoverride">
+              <div class="tab-meta">
+                <span><strong>Locket_15s.stoverride</strong> — Override YAML dành cho Stash.</span>
+              </div>
+              <div class="url-bar">
+                <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.stoverride</code>
+                <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_15s.stoverride">Copy URL</button>
+              </div>
+              <div class="code-wrap" style="margin:0">
+                <div class="code-header">
+                  <span>Locket_15s.stoverride</span>
+                  <button class="copy-btn" type="button" data-copy-target="code-stoverride">Copy</button>
+                </div>
+                <pre id="code-stoverride">name: &quot;Locket 15s VIP&quot;
+desc: &quot;Mở khóa Locket Gold, video 15s camera và thư viện, 280 caption &amp; hình ảnh chất lượng HD&quot;
+author: &quot;Nguyen Tien Thuong&quot;
+
+http:
+  mitm:
+    - &quot;api.revenuecat.com&quot;
+    - &quot;api.rc-backup.com&quot;
+    - &quot;firebaseremoteconfig.googleapis.com&quot;
+
+  script:
+    - match: ^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$
+      name: locket_del_header
+      type: request
+      require-body: false
+      timeout: 60
+      script-path: https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/del_header.js?v=28
+
+    - match: ^https:\/\/api\.(revenuecat|rc-backup)\.com(?::443)?\/.+\/(receipts|subscribers(?:\/[^/?]+)?)(?:\?.*)?$
+      name: locket_revenuecat
+      type: response
+      require-body: true
+      timeout: 60
+      script-path: https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket.js?v=28
+
+    - match: ^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$)
+      name: locket_rc_us
+      type: request
+      require-body: true
+      timeout: 10
+      script-path: https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28
+
+    - match: ^https:\/\/firebaseremoteconfig\.googleapis\.com(?::443)?\/v1\/projects\/locket-4252a\/.+
+      name: locket_rc
+      type: response
+      require-body: true
+      timeout: 60
+      script-path: https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_Unlocked_Clean.js?v=28</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mitm-hosts">
+          <h2>Danh sách MITM &amp; Regex <a class="anchor" href="#mitm-hosts">#</a></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule / Script</th>
+                  <th>Loại</th>
+                  <th>Pattern khớp URL</th>
+                  <th>Requires Body</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>deleteHeader</code></td>
+                  <td><span class="badge blue">http-request</span></td>
+                  <td><code>^https://api.(revenuecat|rc-backup).com(?::443)?/.+/(receipts|subscribers(?:/[^/?]+)?)(?:?.*)?$</code></td>
+                  <td><code>false</code></td>
+                </tr>
+                <tr>
+                  <td><code>revenuecat</code></td>
+                  <td><span class="badge green">http-response</span></td>
+                  <td><code>^https://api.(revenuecat|rc-backup).com(?::443)?/.+/(receipts|subscribers(?:/[^/?]+)?)(?:?.*)?$</code></td>
+                  <td><code>true</code></td>
+                </tr>
+                <tr>
+                  <td><code>locket_rc_us</code></td>
+                  <td><span class="badge blue">http-request</span></td>
+                  <td><code>^https://firebaseremoteconfig.googleapis.com(?::443)?/v1/projects/locket-4252a/namespaces/firebase:fetch(?:?|$)</code></td>
+                  <td><code>true</code></td>
+                </tr>
+                <tr>
+                  <td><code>locket_rc</code></td>
+                  <td><span class="badge green">http-response</span></td>
+                  <td><code>^https://firebaseremoteconfig.googleapis.com(?::443)?/v1/projects/locket-4252a/.+</code></td>
+                  <td><code>true</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="admonition">
+            <div class="admonition-title">Note</div>
+            <p><strong>Không thêm</strong> <code>firebaseremoteconfigrealtime.googleapis.com</code> vào <code>[MITM]</code>: endpoint SSE <code>streamFetchInvalidations</code> không chứa dữ liệu config mà chỉ bắn tín hiệu yêu cầu app gọi lại <code>firebase:fetch</code> (đã được MITM). Để nguyên giúp tránh rớt kết nối SSE.</p>
+          </div>
+        </section>
+
+        <section id="scripts">
+          <h2>4 Script chính <a class="anchor" href="#scripts">#</a></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Kích thước</th>
+                  <th>Vai trò chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>del_header.js</code></td>
+                  <td><code>2.0 KB</code></td>
+                  <td>Xóa <code>If-None-Match</code>, <code>If-Modified-Since</code>, <code>X-RevenueCat-ETag</code> và bỏ các header CDN/IP giả mạo (<code>CF-*</code>, <code>X-Forwarded-For</code>, ...); đặt <code>Accept-Encoding: identity</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>Locket.js</code></td>
+                  <td><code>7.4 KB</code></td>
+                  <td>Rewrite response RevenueCat, fallback <code>304</code>/rỗng/lỗi sang <code>200</code> (hoặc <code>"HTTP/1.1 200 OK"</code> trên Quantumult X), dùng timestamp thực (<code>Date.now()</code>), xóa ETag/signature và ép <code>cache-control: no-store</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>Locket_rc_us.js</code></td>
+                  <td><code>5.5 KB</code></td>
+                  <td>Bỏ header ETag điều kiện; khi giải mã được JSON body, giữ đúng casing <code>countryCode</code>/<code>timeZone</code> (không tạo field trùng), xóa cả <code>content-length</code> lẫn <code>content-encoding</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>Locket_Unlocked_Clean.js</code></td>
+                  <td><code>113.1 KB</code></td>
+                  <td>Ghi đè 236 keys Remote Config (camera 15s, thư viện 15s, HD, 280 caption, âm thanh, widget, social), <strong>merge</strong> an toàn JSON gốc từ server và xuất ETag xác định.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="revenuecat">
+          <h2>RevenueCat Rewrite <a class="anchor" href="#revenuecat">#</a></h2>
+          <p>Các endpoint con như <code>/offerings</code>, <code>/attributes</code>, <code>/adservices_attribution</code>, <code>/aliases</code> được <strong>pass-through nguyên vẹn</strong>. Với các endpoint chính (<code>/receipts</code>, <code>/subscribers/:id</code>), <code>Locket.js</code> cấp các entitlement và subscription giả lập sau:</p>
+          <h3>Entitlements (7)</h3>
+          <div class="chip-list">
+            <span class="chip">Gold</span><span class="chip">gold</span><span class="chip">locket_gold</span><span class="chip">locketGold</span><span class="chip">premium</span><span class="chip">pro</span><span class="chip">VIP</span>
+          </div>
+          <h3>Product Identifiers (21)</h3>
+          <div class="chip-list">
+            <span class="chip">com.locket02.premium.yearly</span><span class="chip">com.locket02.premium.monthly</span><span class="chip">com.locket02.premium.weekly</span><span class="chip">com.locket02.premium.annual</span><span class="chip">com.locket02.premium.yearly.v2</span><span class="chip">com.locket02.premium.monthly.v2</span><span class="chip">locket_gold_yearly</span><span class="chip">locket_gold_monthly</span><span class="chip">locket_gold_weekly</span><span class="chip">locket_gold_annual</span><span class="chip">com.locket02.gold.yearly</span><span class="chip">com.locket02.gold.monthly</span><span class="chip">com.locket02.gold.weekly</span><span class="chip">com.locket02.gold.annual</span><span class="chip">com.locket02.gold.lifetime</span><span class="chip">locket.gold.yearly</span><span class="chip">locket.gold.monthly</span><span class="chip">locket.gold.weekly</span><span class="chip">locket.gold.lifetime</span><span class="chip">com.locket02.premium.lifetime</span><span class="chip">locket_gold_lifetime</span>
+          </div>
+        </section>
+
+        <section id="remote-config">
+          <h2>Firebase Remote Config <a class="anchor" href="#remote-config">#</a></h2>
+          <p>Script <code>Locket_Unlocked_Clean.js</code> nhóm toàn bộ cấu hình theo 8 công tắc trong <code>LOCKET_OPTIONS</code>: <code>captions</code>, <code>camera</code>, <code>audio</code>, <code>widget</code>, <code>network</code>, <code>social</code>, <code>appearance</code>, <code>other</code>.</p>
+          <ul>
+            <li><strong>Bảo toàn field mới của server (v28):</strong> các object JSON như <code>feature_gates</code>, <code>upsell_features</code>, <code>camera</code>, <code>camera_roll</code>, <code>live_photos</code>, <code>overlays_v2_config</code>, <code>journal_settings</code>... được <em>shallow-merge</em> vào JSON gốc thay vì xóa sạch key mới của Locket.</li>
+            <li><strong>Không bịa <code>templateVersion</code>:</strong> giữ nguyên <code>templateVersion</code> nếu server gửi; không gán timestamp 10 chữ số khi thiếu.</li>
+            <li><strong>Đồng bộ <code>overlay_dynamic_captions</code>:</strong> nối thêm các loại caption mới từ server vào mảng sẵn có (đã bao gồm <code>link</code>, <code>quote</code>, <code>breaking_news</code>).</li>
+            <li><strong>Tách biệt AI filters / Goofy UI:</strong> <code>camera_filter_config</code> được giữ ở trạng thái tắt (<code>false</code>) để tránh lỗi giao diện Tạo diện mạo chưa tương thích.</li>
+            <li><strong>Bảo toàn <code>audio_session_deactivation_enabled</code>:</strong> không tự tạo hay ghi đè cờ audio session gốc từ server.</li>
+          </ul>
+        </section>
+
+        <section id="captions">
+          <h2>Danh mục 280 Caption (10 nhóm) <a class="anchor" href="#captions">#</a></h2>
+          <p>Dữ liệu được trích xuất trực tiếp từ <code>Locket_Unlocked_Clean.js</code>. Toàn bộ 15 caption có <code>localized_text</code> đã dùng chuẩn mã ngôn ngữ ISO <code>vi</code>.</p>
+
+          <div class="caption-toolbar">
+            <input type="search" class="caption-input" id="captionSearch" placeholder="Tìm caption theo nội dung hoặc overlay_id (ví dụ: deadline, matcha, halloween)..." />
+            <button class="copy-btn" type="button" id="toggleAllCaptions">Mở rộng tất cả</button>
+          </div>
+          <div id="captionExplorer"></div>
+        </section>
+
+        <section id="music-captions">
+          <h2>Nhạc &amp; Music Preview <a class="anchor" href="#music-captions">#</a></h2>
+          <p>Trong <code>Locket_Unlocked_Clean.js</code>, các cờ hỗ trợ phát nhạc preview chính chủ đã được bật sẵn:</p>
+          <div class="chip-list">
+            <span class="chip">music_caption_enabled: "true"</span>
+            <span class="chip">music_caption_song_preview_enabled: "true"</span>
+            <span class="chip">link_caption_link_enabled: "true"</span>
+            <span class="chip">overlay_indicators.music: true</span>
+          </div>
+          <div class="admonition note">
+            <div class="admonition-title">Note</div>
+            <p>Remote Config chỉ bật tính năng <strong>đã có sẵn trong Locket</strong> (liên kết Spotify / Apple Music rồi chọn <code>caption:music</code>). Nó không thể nhúng link MP3/YouTube tùy ý để ép app gốc của người xem tự phát. Nếu muốn nhạc ngoài chắc chắn phát khi bạn bè lướt tới, hãy ghép âm thanh vào video <code>.mp4</code> trước khi đăng.</p>
+          </div>
+        </section>
+
+        <section id="diagnostics">
+          <h2>Chẩn đoán &amp; Kiểm thử <a class="anchor" href="#diagnostics">#</a></h2>
+          <h3>Chạy Unit Test cục bộ (Node.js)</h3>
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>bash / powershell</span>
+              <button class="copy-btn" type="button" data-copy="node --test tests/source.test.cjs tests/notification-test.test.cjs">Copy</button>
+            </div>
+            <pre>node --test tests/source.test.cjs tests/notification-test.test.cjs</pre>
+          </div>
+          <h3>Module chẩn đoán thông báo trên iPhone</h3>
+          <p>Dùng tạm <code>Locket_RC_Diagnostics.sgmodule</code> (<code>?v=28-diag</code>, đã bật <code>argument="enabled=true&amp;diagnostics=true"</code>) để nhận thông báo throttle 60 giây khi <code>firebase:fetch</code> chạy. Tắt module này sau khi kiểm tra xong.</p>
+          <div class="url-bar">
+            <code>https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_RC_Diagnostics.sgmodule</code>
+            <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_RC_Diagnostics.sgmodule">Copy URL</button>
+          </div>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Khắc phục sự cố (tụt về 3s / mất caption) <a class="anchor" href="#troubleshooting">#</a></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hiện tượng / Log</th>
+                  <th>Nguyên nhân thường gặp</th>
+                  <th>Cách xử lý</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Không thấy log <code>[Locket RC v13]</code></td>
+                  <td>Chưa bật MITM, chứng chỉ CA chưa tin cậy, script chưa update <code>?v=28</code>, hoặc VPN bị iOS ngắt nền.</td>
+                  <td>Kiểm tra lại chứng chỉ CA, cập nhật module/config lên <code>v28</code>, bật lại proxy rồi đóng hẳn và mở lại Locket.</td>
+                </tr>
+                <tr>
+                  <td><code>400 Bad Request</code> trên <code>firebase:fetch</code></td>
+                  <td>Ở bản cũ (&lt; v27) thiếu xóa <code>content-encoding</code> hoặc (&lt; v28) trùng field <code>countryCode</code>/<code>country_code</code>.</td>
+                  <td>Cập nhật lên <code>v28</code> (đã sửa cả hai lỗi).</td>
+                </tr>
+                <tr>
+                  <td>Quantumult X không áp dụng response</td>
+                  <td>Bản cũ (&lt; v28) trả <code>status: 200</code> (số) và dùng <code>script-request-header</code> cho <code>Locket_rc_us.js</code>.</td>
+                  <td>Dùng lại <code>Locket_15s.snippet</code> bản <code>v28</code> (đã chuyển sang <code>HTTP/1.1 200 OK</code> và <code>script-request-body</code>).</td>
+                </tr>
+                <tr>
+                  <td>Có <code>response rewritten</code> nhưng vẫn 3s / mất caption</td>
+                  <td>Locket đổi schema / key Remote Config mới, hoặc bật RevenueCat Trusted Entitlements (<code>ENFORCED</code>), hoặc SDK đang giữ cache cũ.</td>
+                  <td>Ghi lại mã HTTP + tên các key gốc từ response <code>firebase:fetch</code> và <code>api.revenuecat.com</code> (che token/UID) để đối chiếu schema.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="limitations">
+          <h2>Giới hạn kỹ thuật <a class="anchor" href="#limitations">#</a></h2>
+          <div class="admonition warning">
+            <div class="admonition-title">Warning</div>
+            <p>Toàn bộ 86 bài test trong repo là <strong>Unit Test / Mock Test trên Node.js</strong>, không thay thế kiểm thử trực tiếp trên mọi phiên bản iOS / Locket.</p>
+          </div>
+          <ul>
+            <li>Các thay đổi phía client không tạo thuê bao Gold hợp lệ trên máy chủ Locket.</li>
+            <li>Nếu Locket bật xác thực chữ ký <strong>RevenueCat Trusted Entitlements</strong> ở chế độ bắt buộc, mọi response bị sửa phía client sẽ bị từ chối.</li>
+            <li>Giới hạn thời lượng upload video và dung lượng có thể còn phụ thuộc kiểm tra phía server (<code>cloudfunctions.net</code> / <code>api.locketcamera.com</code>).</li>
+            <li><code>widget_rewind_event</code> giữ nguyên campaign cũ (September Rewind 2026) để tránh bịa UID chiến dịch mới; không ảnh hưởng video 15s hay caption.</li>
+          </ul>
+        </section>
+
+        <section id="changelog">
+          <h2>Lịch sử phiên bản (Changelog) <a class="anchor" href="#changelog">#</a></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Thay đổi chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge green">v28</span></td>
+                  <td>Hỗ trợ <code>status: "HTTP/1.1 200 OK"</code> &amp; <code>304</code> chuỗi trên Quantumult X; shallow-merge JSON gốc (<code>feature_gates</code>, <code>upsell_features</code>, <code>camera</code>, <code>camera_roll</code>, <code>live_photos</code>, <code>overlays_v2_config</code>, <code>overlay_dynamic_captions</code>); bỏ timestamp giả ở <code>templateVersion</code>; chuẩn hóa camelCase <code>countryCode</code>/<code>timeZone</code> không trùng field; thêm bộ docs phong cách Spring Framework.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">v27</span></td>
+                  <td>Xóa <code>content-encoding</code> khi rewrite body ở <code>Locket_rc_us.js</code>; bỏ <code>Attention</code> &amp; giả mạo <code>CF-*</code>/<code>X-Forwarded-For</code>; xóa hẳn <code>X-RevenueCat-ETag</code>; dùng <code>Date.now()</code> ở <code>Locket.js</code>; đổi <code>vn → vi</code> ở 15 caption; dọn các key Remote Config trùng/mâu thuẫn; sửa <code>script-request-body</code> ở <code>Locket_15s.snippet</code> &amp; <code>max-size=-1</code> ở <code>Locket_RC_Diagnostics.sgmodule</code>.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">v26</span></td>
+                  <td>Mở rộng danh sách product ID &amp; entitlement RevenueCat, chuẩn hóa CustomerInfo fallback và thêm cờ privacy mode Locket 2.76.0.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">v25</span></td>
+                  <td>Gia cố <code>cache-control: no-store</code>, <code>content-type</code> JSON cho response 304 và nhóm lại key camera roll vào <code>groupForKey</code>.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">v24</span></td>
+                  <td>Fallback an toàn khi mạng lỗi / response rỗng ở cả RevenueCat và Firebase Remote Config.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge">v23</span></td>
+                  <td>Xóa <code>content-length</code> trong <code>Locket_rc_us.js</code> khi chỉnh sửa request body.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <div><strong>Locket 15s Full Source</strong> · v28 · Tác giả: Nguyen Tien Thuong</div>
+          <div>
+            <a href="https://github.com/Thuong404-lab/Locket_15s_Full_Source" target="_blank" rel="noopener">GitHub Repo</a>
+            ·
+            <a href="https://github.com/Thuong404-lab/Locket_15s_Full_Source/releases" target="_blank" rel="noopener">Releases</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <ul id="tocList">
+        <li><a href="#overview">Tổng quan</a></li>
+        <li><a href="#quickstart">Cài đặt nhanh</a></li>
+        <li><a href="#architecture">Kiến trúc luồng xử lý</a></li>
+        <li><a href="#configurations">Proxy Configurations</a></li>
+        <li><a href="#mitm-hosts">Danh sách MITM &amp; Regex</a></li>
+        <li><a href="#scripts">4 Script chính</a></li>
+        <li><a href="#revenuecat">RevenueCat Rewrite</a></li>
+        <li><a href="#remote-config">Firebase Remote Config</a></li>
+        <li><a href="#captions">Danh mục 280 Caption</a></li>
+        <li><a href="#music-captions">Nhạc &amp; Music Preview</a></li>
+        <li><a href="#diagnostics">Chẩn đoán &amp; Kiểm thử</a></li>
+        <li><a href="#troubleshooting">Khắc phục sự cố</a></li>
+        <li><a href="#limitations">Giới hạn kỹ thuật</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm tài liệu">
+    <div class="modal">
+      <div class="modal-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input class="modal-input" id="searchInput" type="search" placeholder="Tìm mục tài liệu hoặc caption..." autocomplete="off" />
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CAPTIONS = [{"section":"🎨 General","count":14,"items":[{"id":"caption:standard","source":"local","type":"standard","text":"standard","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:link","source":"local","type":"link","text":"link","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:review","source":"local","type":"review","text":"review","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:poll","source":"local","type":"poll","text":"poll","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:music","source":"local","type":"music","text":"music","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:location","source":"local","type":"location","text":"location","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:weather","source":"local","type":"weather","text":"weather","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:time","source":"local","type":"time","text":"time","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:streak","source":"local","type":"streak","text":"streak","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:star_sign","source":"local","type":"star_sign","text":"star_sign","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:color_palette","source":"local","type":"color_palette","text":"color_palette","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:quote","source":"local","type":"quote","text":"quote","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:breaking_news","source":"local","type":"breaking_news","text":"breaking_news","colors":null,"textColor":"#ffffff","icon":"","hours":null},{"id":"caption:locket_count","source":"local","type":"locket_count","text":"locket_count","colors":null,"textColor":"#ffffff","icon":"","hours":null}]},{"section":"🎨 Holiday Caption","count":8,"items":[{"id":"caption:halloween_2026","source":"remote","type":"static_content","text":"Halloween","colors":["#150804","#C8540D"],"textColor":"#FFB182","icon":"","hours":null},{"id":"caption:autumn_2026","source":"remote","type":"static_content","text":"Xin chào Mùa Thu","colors":["#FFE0A0","#F6A53A"],"textColor":"#FFFFFF","icon":"🍂","hours":null},{"id":"caption:christmas_eve_2026","source":"remote","type":"static_content","text":"Giáng sinh an lành","colors":["#2FA85F","#176B3A"],"textColor":"#FFFFFF","icon":"🕯️","hours":null},{"id":"caption:christmas_day_2026","source":"remote","type":"static_content","text":"Giáng sinh an lành","colors":["#E53935","#A81818"],"textColor":"#FFFFFF","icon":"🎄","hours":null},{"id":"caption:new_years_eve_2026","source":"remote","type":"static_content","text":"Xin chào 2027!","colors":["#FFC64B","#FFEDBF"],"textColor":"#643F00","icon":"🥂","hours":null},{"id":"caption:new_years_day_2027","source":"remote","type":"static_content","text":"Xin chào 2027!","colors":["#3B00EC","#823FFF"],"textColor":"#FFFFFF","icon":"💫","hours":null},{"id":"caption:new_years_day_2027_alternate","source":"remote","type":"static_content","text":"2027","colors":["#FF0062","#FF783F"],"textColor":"#FFFFFF","icon":"","hours":null},{"id":"caption:no_memory","source":"remote","type":"static_content","text":"NO MEMORY LEFT BEHIND","colors":["#1A1A2E","#16213E"],"textColor":"#FFFFFFE6","icon":"","hours":null}]},{"section":"🎨 Decorative by Locket","count":25,"items":[{"id":"caption:up_locket_tien_thuong","source":"remote","type":"static_content","text":"Up locket Tiến Thương","colors":["#FB7185","#E11D48"],"textColor":"#FFFFFF","icon":"📸","hours":null},{"id":"caption:tien_thuong_lam_ho_bai_tap_cntt","source":"remote","type":"static_content","text":"Tiến Thương nhận làm hộ bài tập ngành cntt","colors":["#0284C7","#0369A1"],"textColor":"#FFFFFF","icon":"💻","hours":null},{"id":"caption:cuccuc","source":"remote","type":"static_content","text":"Cuccuc","colors":["#FACC15","#EAB308"],"textColor":"#713F12","icon":"🐥","hours":null},{"id":"caption:tl","source":"remote","type":"static_content","text":"tl","colors":["#F472B6","#EC4899"],"textColor":"#FFFFFF","icon":"🌸","hours":null},{"id":"caption:giai_cuu_tl","source":"remote","type":"static_content","text":"giải cứu tl","colors":["#EF4444","#DC2626"],"textColor":"#FFFFFF","icon":"🚨","hours":null},{"id":"caption:ngat_lam_sang","source":"remote","type":"static_content","text":"ngất lâm sàng","colors":["#64748B","#475569"],"textColor":"#FFFFFF","icon":"😵‍💫","hours":null},{"id":"caption:muon_di_choi","source":"remote","type":"static_content","text":"muốn đi chơi","colors":["#10B981","#059669"],"textColor":"#FFFFFF","icon":"🛵","hours":null},{"id":"caption:chan_qua","source":"remote","type":"static_content","text":"chán","colors":["#94A3B8","#64748B"],"textColor":"#FFFFFF","icon":"🥱","hours":null},{"id":"caption:stress_qua","source":"remote","type":"static_content","text":"stress","colors":["#F97316","#EA580C"],"textColor":"#FFFFFF","icon":"🤯","hours":null},{"id":"caption:toi_nho_em","source":"remote","type":"static_content","text":"보고 싶어 🥺","colors":["#FFFFFF","#6D9EEB"],"textColor":"#000000E6","icon":"","hours":null},{"id":"caption:party_time","source":"remote","type":"static_content","text":"Party Time!","colors":["#5EFFF5","#FCFF57"],"textColor":"#000000E6","icon":"🪩","hours":null},{"id":"caption:good_morning","source":"remote","type":"static_content","text":"Good morning","colors":["#EF7402","#EABF0F"],"textColor":"#FFFFFFE5","icon":"☀️","hours":"5h–10h"},{"id":"caption:goodnight","source":"remote","type":"static_content","text":"Goodnight","colors":["#370C6F","#575CD4"],"textColor":"#FFFFFFE6","icon":"🌙","hours":"19.5h–24h"},{"id":"caption:miss_you","source":"remote","type":"static_content","text":"Miss you","colors":["#EC0C00","#FF493F"],"textColor":"#FFFFFFDB","icon":"🥰","hours":null},{"id":"caption:ootd","source":"remote","type":"static_content","text":"OOTD","colors":["#FFFFFF","#DBDBDB"],"textColor":"#101010E6","icon":"🕶","hours":null},{"id":"caption:alone","source":"remote","type":"static_content","text":"Alone","colors":["#1E293B","#0F172A"],"textColor":"#FFFFFF","icon":"🥀","hours":null},{"id":"caption:cham_cong","source":"remote","type":"static_content","text":"Chấm công","colors":["#0284C7","#0369A1"],"textColor":"#FFFFFF","icon":"⏱️","hours":null},{"id":"caption:note","source":"remote","type":"static_content","text":"Note","colors":["#F59E0B","#D97706"],"textColor":"#FFFFFF","icon":"📝","hours":null},{"id":"caption:cai_gi_vay_troi_decorative","source":"remote","type":"static_content","text":"Cái gì vậy trời","colors":["#EC4899","#BE185D"],"textColor":"#FFFFFF","icon":"🫨","hours":null},{"id":"caption:cho_nao_quan_trong_thi_highlight","source":"remote","type":"static_content","text":"Chỗ nào quan trọng thì highlight","colors":["#FACC15","#CA8A04"],"textColor":"#713F12","icon":"🖍️","hours":null},{"id":"caption:lay_goc_1_dem","source":"remote","type":"static_content","text":"Lấy gốc 1 đêm","colors":["#6366F1","#4338CA"],"textColor":"#FFFFFF","icon":"⚡","hours":null},{"id":"caption:buon_ngu","source":"remote","type":"static_content","text":"Buồn ngủ","colors":["#64748B","#334155"],"textColor":"#FFFFFF","icon":"🥱","hours":null},{"id":"caption:no_le_drl","source":"remote","type":"static_content","text":"Nô lệ đrl","colors":["#DC2626","#991B1B"],"textColor":"#FFFFFF","icon":"⛓️","hours":null},{"id":"caption:mam_thuiii","source":"remote","type":"static_content","text":"Mắm thúiii","colors":["#FB7185","#F43F5E"],"textColor":"#FFFFFF","icon":"🍚","hours":null},{"id":"caption:co_be_de_huong_nhat_qua_dat","source":"remote","type":"static_content","text":"Cô bé dễ huông nhất quả đất","colors":["#F472B6","#DB2777"],"textColor":"#FFFFFF","icon":"🎀","hours":null}]},{"section":"🎨 Tình yêu & Cơm chó 💕","count":31,"items":[{"id":"caption:thuong_men_tram_lam_truc_ly","source":"remote","type":"static_content","text":"Trầm Lâm Trúc Ly","colors":["#FCE7F3","#FBCFE8"],"textColor":"#831843","icon":"🌷","hours":null},{"id":"caption:thuong_men_nguyen_hoang_hao","source":"remote","type":"static_content","text":"Nguyễn Hoàng Hảo","colors":["#DBEAFE","#BFDBFE"],"textColor":"#1E3A8A","icon":"💙","hours":null},{"id":"caption:thuong_men_nguyen_tien_thuong","source":"remote","type":"static_content","text":"Nguyễn Tiến Thương","colors":["#EDE9FE","#DDD6FE"],"textColor":"#4C1D95","icon":"✨","hours":null},{"id":"caption:thuong_men_ngoan_xinh_yeu","source":"remote","type":"static_content","text":"Ngoan xinh yêu của anh","colors":["#FFE4E6","#FECDD3"],"textColor":"#881337","icon":"🎀","hours":null},{"id":"caption:thuong_men_thich_an_mam","source":"remote","type":"static_content","text":"Thích ăn Mắm","colors":["#FEF3C7","#FDE68A"],"textColor":"#78350F","icon":"🍚","hours":null},{"id":"caption:thuong_men_yeu_oiiii","source":"remote","type":"static_content","text":"yêu oiiii","colors":["#FAE8FF","#F5D0FE"],"textColor":"#701A75","icon":"💗","hours":null},{"id":"caption:em_nho_anhh","source":"remote","type":"static_content","text":"em nhớ anhh","colors":["#FF6B81","#FF8E9E","#FFB3C6"],"textColor":"#8C1938","icon":"🥺","hours":null},{"id":"caption:nho_anh_phien","source":"remote","type":"static_content","text":"nhớ anh tới mức hơi phiền","colors":["#F0B5CB","#F6D0DF","#DCCAF0"],"textColor":"#70445A","icon":"🥺","hours":null},{"id":"caption:i_love_you","source":"remote","type":"static_content","text":"i love you","colors":["#FF8FAB","#FFC2D1","#FFE5EC"],"textColor":"#8A304F","icon":"💗","hours":null},{"id":"caption:yeu_cuc_dang","source":"remote","type":"static_content","text":"yêu cục dàng","colors":["#F2B5C8","#F8D5D9","#F6E5D2"],"textColor":"#754454","icon":"🎀","hours":null},{"id":"caption:yeu_emmm","source":"remote","type":"static_content","text":"Yeu Emmm","colors":["#F2AFC6","#F7C9D9","#E5CFF4"],"textColor":"#70445C","icon":"💗","hours":null},{"id":"caption:yeu_anhhh","source":"remote","type":"static_content","text":"Yeu Anhhh","colors":["#B8C9F2","#D5DDF8","#E8CFF0"],"textColor":"#414C72","icon":"🫶","hours":null},{"id":"caption:baby_love","source":"remote","type":"static_content","text":"Baby Love 💖","colors":["#FFB6C1","#FF69B4","#FF1493"],"textColor":"#FFFFFFE6","icon":"🧸","hours":null},{"id":"caption:muon_duoc_om","source":"remote","type":"static_content","text":"Muốn được ôm","colors":["#FF9A9E","#FECFEF"],"textColor":"#FFFFFF","icon":"🫂","hours":null},{"id":"caption:cho_hun_mieng","source":"remote","type":"static_content","text":"cho hun miếng coi","colors":["#F3AFC7","#F8D0D8","#F4C9BB"],"textColor":"#754252","icon":"😘","hours":null},{"id":"caption:me_anh_me_ngu","source":"remote","type":"static_content","text":"mê anh hơn mê ngủ","colors":["#C4C8EF","#DED3F4","#EBCDE4"],"textColor":"#4F4770","icon":"💤","hours":null},{"id":"caption:be_be_can_do","source":"remote","type":"static_content","text":"em bé cần được dỗ","colors":["#FF8FAB","#FFC2D1","#FFE5EC"],"textColor":"#812D4A","icon":"🎀","hours":null},{"id":"caption:iu_thi_noi","source":"remote","type":"static_content","text":"iu thì nói, đừng có ngại","colors":["#FFD166","#FFE8A3","#FFF3D0"],"textColor":"#704510","icon":"🤭","hours":null},{"id":"caption:iu_hong_thi_bao","source":"remote","type":"static_content","text":"iu hong thì bảo","colors":["#FF6B6B","#FF9999","#FFD1C9"],"textColor":"#812626","icon":"🎀","hours":null},{"id":"caption:anh_thuong_em","source":"remote","type":"static_content","text":"anh có thương em thiệt hong","colors":["#A0C4FF","#BDE0FE","#DFF3FF"],"textColor":"#23466F","icon":"🥹","hours":null},{"id":"caption:yeu_em_nhiem_vu","source":"remote","type":"static_content","text":"yêu em là nhiệm vụ cả đời","colors":["#B7E4C7","#D8F3DC","#F0FFF1"],"textColor":"#24563A","icon":"🫡","hours":null},{"id":"caption:crush_nhin","source":"remote","type":"static_content","text":"crush nhìn em một cái là xong","colors":["#CDB4DB","#E2CFEA","#F3E5F5"],"textColor":"#593B68","icon":"🫠","hours":null},{"id":"caption:ngoai_le_cua_em","source":"remote","type":"static_content","text":"anh là ngoại lệ của em","colors":["#80CBC4","#B2DFDB","#E0F2F1"],"textColor":"#205953","icon":"🫶","hours":null},{"id":"caption:dang_ban_tuong_tu","source":"remote","type":"static_content","text":"Đang bận tương tư","colors":["#1A2980","#26D0CE"],"textColor":"#FFFFFF","icon":"💭","hours":null},{"id":"caption:mac_bay_tinh_yeu","source":"remote","type":"static_content","text":"Mắc bẫy tình yêu","colors":["#EE9CA7","#FFDDE1"],"textColor":"#000000E6","icon":"💘","hours":null},{"id":"caption:minh_cuoi_nhau","source":"remote","type":"static_content","text":"hông ấy mình cưới nhau đi","colors":["#F0B8CD","#F7D4DF","#E7C9EF"],"textColor":"#70465B","icon":"💍","hours":null},{"id":"caption:wedding_time","source":"remote","type":"static_content","text":"Wedding Time!","colors":["#FFE4E1","#E73C7E"],"textColor":"#FFFFFFE6","icon":"💍","hours":null},{"id":"caption:dating_time","source":"remote","type":"static_content","text":"Dating Time!","colors":["#E91E63","#F44336"],"textColor":"#FFFFFFE6","icon":"💕","hours":null},{"id":"caption:tuong_love_hoa_ra_lop","source":"remote","type":"static_content","text":"Tưởng love hoá ra lốp","colors":["#C9184A","#FF4D6D","#FFB3C6"],"textColor":"#64152F","icon":"❤️‍🩹","hours":null},{"id":"caption:cam_thay_hanh_phuc","source":"remote","type":"static_content","text":"Cảm thấy hạnh phúc","colors":["#EC407A","#F8BBD0"],"textColor":"#FFFFFFE6","icon":"🇻🇳","hours":null},{"id":"caption:cho_anh_chut_thoi","source":"remote","type":"static_content","text":"Chờ anh chút thôi","colors":["#F4A6B7","#F6BFA6","#F8D9A0"],"textColor":"#593744","icon":"✦","hours":null}]},{"section":"🎨 Gen Z & Xéo xắt 💅","count":52,"items":[{"id":"caption:custom_deadline_duoi","source":"remote","type":"static_content","text":"Deadline dí, tôi dí lại","colors":["#4C1D95","#EC4899"],"textColor":"#FFFFFF","icon":"🏃‍♂️","hours":null},{"id":"caption:custom_luong_ve_chua","source":"remote","type":"static_content","text":"Lương chưa về, bill đã tới","colors":["#D97706","#FDE68A"],"textColor":"#FFFFFF","icon":"💸","hours":null},{"id":"caption:custom_ngu_5_phut","source":"remote","type":"static_content","text":"Ngủ 5 phút, dậy năm sau","colors":["#312E81","#818CF8"],"textColor":"#FFFFFF","icon":"😴","hours":null},{"id":"caption:custom_khong_cau_cau","source":"remote","type":"static_content","text":"Không cáu, chỉ hơi bốc khói","colors":["#7F1D1D","#F97316"],"textColor":"#FFFFFF","icon":"🌋","hours":null},{"id":"caption:custom_nhin_gi","source":"remote","type":"static_content","text":"Nhìn gì? Thích hả?","colors":["#BE185D","#FDA4AF"],"textColor":"#FFFFFF","icon":"👀","hours":null},{"id":"caption:custom_crush_seen","source":"remote","type":"static_content","text":"Crush seen, tim tôi lag","colors":["#1D4ED8","#93C5FD"],"textColor":"#FFFFFF","icon":"💔","hours":null},{"id":"caption:custom_wifi_tinh_yeu","source":"remote","type":"static_content","text":"Tình yêu yếu hơn Wi-Fi","colors":["#0F766E","#5EEAD4"],"textColor":"#FFFFFF","icon":"📶","hours":null},{"id":"caption:custom_yeu_la_phai_an","source":"remote","type":"static_content","text":"Yêu đương gì, đi ăn đã","colors":["#C2410C","#FDBA74"],"textColor":"#FFFFFF","icon":"🍜","hours":null},{"id":"caption:custom_code_chay_la_duoc","source":"remote","type":"static_content","text":"Code chạy là được, đừng hỏi","colors":["#111827","#6366F1"],"textColor":"#FFFFFF","icon":"💻","hours":null},{"id":"caption:custom_bug_la_ban","source":"remote","type":"static_content","text":"Bug là bạn, fix là duyên","colors":["#166534","#86EFAC"],"textColor":"#FFFFFF","icon":"🐛","hours":null},{"id":"caption:custom_trai_tim_404","source":"remote","type":"static_content","text":"404: Không tìm thấy người yêu","colors":["#581C87","#D8B4FE"],"textColor":"#FFFFFF","icon":"🫠","hours":null},{"id":"caption:custom_dep_khong_can_filter","source":"remote","type":"static_content","text":"Đẹp sẵn, filter thất nghiệp","colors":["#9D174D","#F9A8D4"],"textColor":"#FFFFFF","icon":"🪞","hours":null},{"id":"caption:custom_vua_ngu_vua_giau","source":"remote","type":"static_content","text":"Vừa muốn ngủ vừa muốn giàu","colors":["#14532D","#FACC15"],"textColor":"#FFFFFF","icon":"🤑","hours":null},{"id":"caption:custom_tinh_yeu_bao_tri","source":"remote","type":"static_content","text":"Trái tim đang bảo trì","colors":["#334155","#94A3B8"],"textColor":"#FFFFFF","icon":"🛠️","hours":null},{"id":"caption:custom_hong_on_nhung_on","source":"remote","type":"static_content","text":"Hông ổn nhưng vẫn xinh","colors":["#BE123C","#FDA4AF"],"textColor":"#FFFFFF","icon":"🎀","hours":null},{"id":"caption:feeling_cute","source":"remote","type":"static_content","text":"Feeling Cute","colors":["#F8BBD0","#E91E63"],"textColor":"#FFFFFFE5","icon":"🌷","hours":null},{"id":"caption:cutie_pie","source":"remote","type":"static_content","text":"Cutie Pie 🌸","colors":["#FFDEE9","#FFB6C1","#FF9AA2"],"textColor":"#FFFFFFE6","icon":"🎀","hours":null},{"id":"caption:hello_kitty","source":"remote","type":"static_content","text":"Hello Kitty 🐱","colors":["#FFD1DC","#FFB7C5","#FFC0CB"],"textColor":"#FFFFFFE6","icon":"🌸","hours":null},{"id":"caption:ngoan_xinh_iu","source":"remote","type":"static_content","text":"ngoan xinh iu của ai đây","colors":["#F3C1D4","#F8DDE5","#E8CFF0"],"textColor":"#71465D","icon":"💗","hours":null},{"id":"caption:xinh_dep_tuyet_voi","source":"remote","type":"static_content","text":"Xinh đẹp tuyệt vời","colors":["#FC5C7D","#6A82FB"],"textColor":"#FFFFFFE6","icon":"💅","hours":null},{"id":"caption:hom_nay_slay","source":"remote","type":"static_content","text":"hôm nay cũng slay","colors":["#C5B5E8","#DDD0F2","#F0C9DD"],"textColor":"#514368","icon":"✦","hours":null},{"id":"caption:tinh_hoa_hoi_tu","source":"remote","type":"static_content","text":"Tinh hoa hội tụ","colors":["#FFD700","#FF8C00"],"textColor":"#000000E6","icon":"✦","hours":null},{"id":"caption:xinh_gai_an_phim_1","source":"remote","type":"static_content","text":"Xinh gái ấn phím 1","colors":["#F77062","#FE5196"],"textColor":"#FFFFFF","icon":"💅","hours":null},{"id":"caption:xinh_la_tai_nang","source":"remote","type":"static_content","text":"xinh là một loại tài năng","colors":["#F0B5CA","#F5D2DD","#EAD1F0"],"textColor":"#70435B","icon":"🎀","hours":null},{"id":"caption:dep_trai_co_gi_sai","source":"remote","type":"static_content","text":"Đẹp trai có gì sai","colors":["#FF5722","#FFC107"],"textColor":"#000000E6","icon":"😎","hours":null},{"id":"caption:dep_khong_ly_do","source":"remote","type":"static_content","text":"đẹp không cần lý do","colors":["#E5B7CD","#F0D0DC","#DCCCF0"],"textColor":"#67455C","icon":"🪞","hours":null},{"id":"caption:cha_nay_tu_luyen_ghe","source":"remote","type":"static_content","text":"Cha này tự luyến ghê","colors":["#FFDEE9","#B5FFFC","#FAD0C4","#FFD1FF"],"textColor":"#000000E6","icon":"🪞","hours":null},{"id":"caption:phu_tinh_khong_phu_ban","source":"remote","type":"static_content","text":"Phụ tình không phụ bản","colors":["#8E2DE2","#4A00E0"],"textColor":"#FFFFFFE6","icon":"🕶️","hours":null},{"id":"caption:main_character","source":"remote","type":"static_content","text":"main character của cuộc đời mình","colors":["#D6B8E8","#E8CDEB","#F3D2D9"],"textColor":"#5A4366","icon":"✦","hours":null},{"id":"caption:vibe_khong_phai_ai","source":"remote","type":"static_content","text":"vibe này ko phải ai cũng có","colors":["#80D8FF","#A0F0E0","#D9FFF5"],"textColor":"#174C58","icon":"🪩","hours":null},{"id":"caption:khi_chat","source":"remote","type":"static_content","text":"không hoàn hảo nhưng có khí chất","colors":["#FFB36B","#FFD49B","#FFF0C2"],"textColor":"#713D20","icon":"😎","hours":null},{"id":"caption:sieu_cap_ba_khi","source":"remote","type":"static_content","text":"siêu cấp bá khí","colors":["#EC407A","#F44336"],"textColor":"#FFFFFFE6","icon":"🐉","hours":null},{"id":"caption:ba_khi","source":"remote","type":"static_content","text":"bá khí ngang ngược","colors":["#8EACCD","#B5C8DE","#D7C7E6"],"textColor":"#35475D","icon":"😎","hours":null},{"id":"caption:du_ba_khi_chua","source":"remote","type":"static_content","text":"Đủ bá khí chưa?","colors":["#CBB4DE","#DFCBEA","#F2E3F7"],"textColor":"#4C385C","icon":"👑","hours":null},{"id":"caption:oach_xa_lach","source":"remote","type":"static_content","text":"oách xà lách","colors":["#11998E","#38EF7D"],"textColor":"#FFFFFF","icon":"🥬","hours":null},{"id":"caption:cung_cung_di","source":"remote","type":"static_content","text":"Cũng cứng đi","colors":["#FF7043","#FF8A50","#FFCA70"],"textColor":"#592313","icon":"🚀","hours":null},{"id":"caption:ra_duong_ne_moi_anh","source":"remote","type":"static_content","text":"Ra đường nể mỗi anh","colors":["#BCC5D6","#D7DEEA","#EDE8F5"],"textColor":"#384358","icon":"🕶️","hours":null},{"id":"caption:nhin_la_biet_uy_tin","source":"remote","type":"static_content","text":"Nhìn là biết uy tín","colors":["#2980B9","#2C3E50"],"textColor":"#FFFFFFE6","icon":"👌","hours":null},{"id":"caption:flex_den_hoi_tho_cuoi","source":"remote","type":"static_content","text":"Flex đến hơi thở cuối","colors":["#00BFA5","#64E8C8","#C4FFF0"],"textColor":"#064D43","icon":"💎","hours":null},{"id":"caption:tui_khong_hon_thua","source":"remote","type":"static_content","text":"tui không hơn thua, tui hơn hẳn","colors":["#8E2430","#C0394B","#F08A8E"],"textColor":"#FFFFFF","icon":"😎","hours":null},{"id":"caption:hon_hom_qua","source":"remote","type":"static_content","text":"tui không hơn ai, tui hơn hôm qua","colors":["#B9D7D0","#D6E6D7","#E8DFC6"],"textColor":"#3F554E","icon":"🫶","hours":null},{"id":"caption:khong_phai_gu","source":"remote","type":"static_content","text":"không phải gu của tất cả, may quá","colors":["#FF6F91","#FF9A9E","#FFD1BA"],"textColor":"#70243D","icon":"💅","hours":null},{"id":"caption:quan_trong_lam","source":"remote","type":"static_content","text":"ủa tưởng mình quan trọng lắm?","colors":["#7566D9","#9B8AFB","#D2C8FF"],"textColor":"#FFFFFF","icon":"💅","hours":null},{"id":"caption:cai_net_ky","source":"remote","type":"static_content","text":"cái nết kỳ ghê","colors":["#B7D96C","#D9ED9A","#F1F7C8"],"textColor":"#35451B","icon":"😒","hours":null},{"id":"caption:ghet_dua_kia_ghe","source":"remote","type":"static_content","text":"ghét đứa kia ghê 😒","colors":["#52647A","#7D91A8","#BBC9D8"],"textColor":"#FFFFFF","icon":"😒","hours":null},{"id":"caption:khong_ghet_khong_ua","source":"remote","type":"static_content","text":"không ghét, chỉ không ưa","colors":["#FFAB40","#FFD180","#FFF0C2"],"textColor":"#633B12","icon":"😒","hours":null},{"id":"caption:toi_song_the_day","source":"remote","type":"static_content","text":"Tôi sống thế đấy","colors":["#202124","#525866","#AAB2C0"],"textColor":"#FFFFFF","icon":"😎","hours":null},{"id":"caption:che_manh","source":"remote","type":"static_content","text":"Chê mạnh","colors":["#FF4E50","#F9D423"],"textColor":"#FFFFFF","icon":"👎","hours":null},{"id":"caption:chua_du_wow","source":"remote","type":"static_content","text":"Chưa đủ wow","colors":["#FFD1DC","#FFB7C5","#FFE4E1"],"textColor":"#6E4254","icon":"🎀","hours":null},{"id":"caption:roi_let_luon","source":"remote","type":"static_content","text":"rồi lét luôn","colors":["#FF9A9E","#FECFEF","#FBC2EB","#A6C1EE"],"textColor":"#000000E6","icon":"💅","hours":null},{"id":"caption:roi_gay_luon","source":"remote","type":"static_content","text":"rồi gay luôn","colors":["#FF6EC7","#7873F5","#4ADEDE","#FFE66D"],"textColor":"#FFFFFFE6","icon":"🌈","hours":null},{"id":"caption:dang_truc_tiep","source":"remote","type":"static_content","text":"ĐANG TRỰC TIẾP","colors":["#0000001A","#0000001A"],"textColor":"#FFFFFF","icon":"✦","hours":null}]},{"section":"🎨 Meme & Hài hước 🤡","count":39,"items":[{"id":"caption:cuoi_vcl_m_oi","source":"remote","type":"static_content","text":"Cười vcl m oi","colors":["#F7971E","#FFD200","#FFEE58"],"textColor":"#000000E6","icon":"😂","hours":null},{"id":"caption:cuoi_xiu","source":"remote","type":"static_content","text":"Cười xỉu","colors":["#FFEB3B","#FF9800"],"textColor":"#000000E6","icon":"😎","hours":null},{"id":"caption:luon_vui_tuoi","source":"remote","type":"static_content","text":"Luôn vui tươi","colors":["#00F2FE","#4FACFE"],"textColor":"#FFFFFFE6","icon":"🤡","hours":null},{"id":"caption:nau_xoi","source":"remote","type":"static_content","text":"Nấu xói","colors":["#B8E04A","#D9F477","#F5FFB8"],"textColor":"#394713","icon":"🙀","hours":null},{"id":"caption:con_vien_la_lan","source":"remote","type":"static_content","text":"côn viên lá làn","colors":["#A8C3A0","#DCE5D1"],"textColor":"#344536","icon":"🍂","hours":null},{"id":"caption:gian_dang_iu_hong","source":"remote","type":"static_content","text":"Gián đáng iu hong","colors":["#A8E6CF","#D4F1BE","#FFF1B6"],"textColor":"#315847","icon":"🪳","hours":null},{"id":"caption:am_cha_hui","source":"remote","type":"static_content","text":"ăm chã húi, bà chã hơm","colors":["#F1C0D2","#F5D9E1","#E7D1F2"],"textColor":"#70475C","icon":"🎀","hours":null},{"id":"caption:hong_drama","source":"remote","type":"static_content","text":"Hóng drama","colors":["#8A2387","#E94057","#F27121"],"textColor":"#FFFFFFE6","icon":"🍿","hours":null},{"id":"caption:ke_chuyen_nghe_choi","source":"remote","type":"static_content","text":"Kể chuyện nghe chơi","colors":["#8A2387","#E94057"],"textColor":"#FFFFFFE6","icon":"🍿","hours":null},{"id":"caption:drama_ai_hong","source":"remote","type":"static_content","text":"thân ai nấy lo, drama ai nấy hóng","colors":["#F0C4A8","#F3D8B8","#D8C6E5"],"textColor":"#624736","icon":"🍿","hours":null},{"id":"caption:check_var","source":"remote","type":"static_content","text":"Check VAR liền","colors":["#11998E","#38EF7D"],"textColor":"#FFFFFFE6","icon":"📺","hours":null},{"id":"caption:co_bien_co_bien","source":"remote","type":"static_content","text":"Có biến có biến","colors":["#FF512F","#F09819","#FFD200"],"textColor":"#FFFFFFE6","icon":"✦","hours":null},{"id":"caption:so_ho_la_bao","source":"remote","type":"static_content","text":"sơ hở là báo","colors":["#F5B8A9","#F6D0B2","#E8BFCB"],"textColor":"#713F40","icon":"🚨","hours":null},{"id":"caption:bot_bao","source":"remote","type":"static_content","text":"bớt báo giùm cái","colors":["#7AA6C2","#B0C9D9","#DCE8EF"],"textColor":"#29485D","icon":"🚨","hours":null},{"id":"caption:ai_so_thi_di_ve","source":"remote","type":"static_content","text":"ai sợ thì đi về","colors":["#B71C1C","#FF5722"],"textColor":"#FFFFFFE6","icon":"🏃","hours":null},{"id":"caption:chay_ngay_di","source":"remote","type":"static_content","text":"Chạy ngay đi","colors":["#D31027","#EA384D"],"textColor":"#FFFFFFE6","icon":"🏃💨","hours":null},{"id":"caption:len_chua_khong_biet_lay_ai","source":"remote","type":"static_content","text":"lên chùa không biết lạy ai","colors":["#D7CCC8","#EFEBE9","#F5F5F0"],"textColor":"#5D4037","icon":"🙏🥺","hours":null},{"id":"caption:dam_nhau_khong","source":"remote","type":"static_content","text":"đấm nhau không","colors":["#E53935","#FF7043"],"textColor":"#FFFFFFE6","icon":"🥊","hours":null},{"id":"caption:hao_han","source":"remote","type":"static_content","text":"Hảo hán","colors":["#292E49","#8E3B46","#E09F3E"],"textColor":"#FFFFFF","icon":"🗡️","hours":null},{"id":"caption:mong_ton_hoa_sen","source":"remote","type":"static_content","text":"Mong tôn hoa sen thấy cảnh này","colors":["#D8B4E2","#F8BBD0"],"textColor":"#FFFFFFE6","icon":"🪷","hours":null},{"id":"caption:con_cai_nit","source":"remote","type":"static_content","text":"còn cái nịt","colors":["#D7CCC8","#8D6E63"],"textColor":"#FFFFFFE6","icon":"🧶","hours":null},{"id":"caption:minh_la_lop","source":"remote","type":"static_content","text":"Mình là lốp","colors":["#263238","#455A64"],"textColor":"#FFFFFFE6","icon":"🛞","hours":null},{"id":"caption:hay_ra_de_qua_a","source":"remote","type":"static_content","text":"Hay ra dẻ quá à!","colors":["#FFF59D","#80DEEA"],"textColor":"#000000E6","icon":"🥺","hours":null},{"id":"caption:mac_co_qua_hai_oi","source":"remote","type":"static_content","text":"Mắc cỡ quá hai ơi","colors":["#FFB74D","#F8BBD0"],"textColor":"#FFFFFFE6","icon":"😭","hours":null},{"id":"caption:than_chua_ma_don","source":"remote","type":"static_content","text":"Thân chưa mà dỡn","colors":["#607D8B","#37474F"],"textColor":"#FFFFFFE6","icon":"😔","hours":null},{"id":"caption:ai_muon","source":"remote","type":"static_content","text":"ủa rồi ai mượn?","colors":["#FF6B35","#FF9F1C","#FFE0A3"],"textColor":"#6B2814","icon":"🤨","hours":null},{"id":"caption:co_ra_dai_khong","source":"remote","type":"static_content","text":"có ra dại không","colors":["#FF4D6D","#FF8E72","#FFD6A5"],"textColor":"#6B1833","icon":"😭","hours":null},{"id":"caption:he_dieu_hanh_la","source":"remote","type":"static_content","text":"bạn mình nhưng hệ điều hành lạ","colors":["#287271","#57A99A","#B5E5D5"],"textColor":"#153F3D","icon":"🤨","hours":null},{"id":"caption:ai_cung_khac","source":"remote","type":"static_content","text":"ai rồi cũng khác, riêng bạn thì lạ","colors":["#343A40","#59636E","#AAB4BE"],"textColor":"#FFFFFF","icon":"🤡","hours":null},{"id":"caption:tuong_tuong","source":"remote","type":"static_content","text":"tưởng gì, hóa ra tưởng tượng","colors":["#3977D5","#78A9F5","#D0E4FF"],"textColor":"#173767","icon":"🤡","hours":null},{"id":"caption:be_hong_sai","source":"remote","type":"static_content","text":"bé hông có sai, tại đời sai","colors":["#F4A7C3","#FFD1DC","#FFF0F3"],"textColor":"#802D50","icon":"😌","hours":null},{"id":"caption:khong_vua_long","source":"remote","type":"static_content","text":"sống sao cho vừa lòng thiên hạ? thôi khỏi","colors":["#D5A64B","#E8C979","#FFF0BF"],"textColor":"#594015","icon":"😌","hours":null},{"id":"caption:boc_trung_sit_rit","source":"remote","type":"static_content","text":"Bóc trúng sít rịt","colors":["#9C27B0","#7B1FA2"],"textColor":"#FFFFFFE6","icon":"🎁","hours":null},{"id":"caption:hen_lam_moi_xui_duoc_vay_a","source":"remote","type":"static_content","text":"Hên lắm mới xui được vậy á","colors":["#00BCD4","#0097A7"],"textColor":"#FFFFFFE6","icon":"😅","hours":null},{"id":"caption:giam_suc_manh_con_tuong","source":"remote","type":"static_content","text":"Giảm sức mạnh con tướng","colors":["#4CAF50","#00BCD4"],"textColor":"#FFFFFFE6","icon":"🎮","hours":null},{"id":"caption:phu_huynh_dung_xem","source":"remote","type":"static_content","text":"Phụ huynh đừng xem","colors":["#FF0844","#FFB199"],"textColor":"#FFFFFFE6","icon":"🙈","hours":null},{"id":"caption:khong_van_de_gi_luon","source":"remote","type":"static_content","text":"Không vấn đề gì luôn","colors":["#087E8B","#39B8A5","#B8F2E6"],"textColor":"#103F43","icon":"👌","hours":null},{"id":"caption:bung_no","source":"remote","type":"static_content","text":"Bùng nổ","colors":["#FF6B6B","#FF8E53","#FFD166"],"textColor":"#702B16","icon":"💥","hours":null},{"id":"caption:xin_vinh_biet_cu","source":"remote","type":"static_content","text":"Xin vĩnh biệt cụ","colors":["#232526","#414345"],"textColor":"#FFFFFFE6","icon":"🕯️","hours":null}]},{"section":"🎨 Bất ổn & Hết cứu 🫠","count":57,"items":[{"id":"caption:bat_on_that_su","source":"remote","type":"static_content","text":"Bất ổn thật sự","colors":["#636363","#A2AB58"],"textColor":"#FFFFFFE6","icon":"🫠","hours":null},{"id":"caption:nay_la_het_cuu","source":"remote","type":"static_content","text":"Này là hết cứu","colors":["#607D8B","#455A64"],"textColor":"#FFFFFFE6","icon":"✦","hours":null},{"id":"caption:het_cuu_thiet","source":"remote","type":"static_content","text":"hết cứu thiệt chứ","colors":["#B8C9E8","#D5D5F0","#E9CDE0"],"textColor":"#454660","icon":"🫠","hours":null},{"id":"caption:toi_cong_chuyen","source":"remote","type":"static_content","text":"tới công chuyện nữa rồi","colors":["#F2B5A7","#F6D1B5","#E9C2D5"],"textColor":"#634044","icon":"💀","hours":null},{"id":"caption:toang_that_roi","source":"remote","type":"static_content","text":"Toang thật rồi","colors":["#F44336","#B71C1C"],"textColor":"#FFFFFFE6","icon":"🐉","hours":null},{"id":"caption:toi_roi_toi_roi","source":"remote","type":"static_content","text":"Tới rồi tới rồi","colors":["#F7253E","#FF6B35","#FFC857"],"textColor":"#58151B","icon":"❗","hours":null},{"id":"caption:goi_xong_lun","source":"remote","type":"static_content","text":"gòi xong lun á","colors":["#F3B6AF","#F6D2C2","#EAC8D9"],"textColor":"#6A4549","icon":"😭","hours":null},{"id":"caption:xiu_ngang","source":"remote","type":"static_content","text":"xĩu ngang xĩu dọc","colors":["#C0B7E5","#D8D0F0","#EACDE2"],"textColor":"#504567","icon":"💀","hours":null},{"id":"caption:guc_nga","source":"remote","type":"static_content","text":"Gục ngã","colors":["#3A1C71","#D76D77"],"textColor":"#FFFFFF","icon":"📉","hours":null},{"id":"caption:bat_luc","source":"remote","type":"static_content","text":"Bất lực","colors":["#2C3E50","#3498DB"],"textColor":"#FFFFFF","icon":"🏳️","hours":null},{"id":"caption:rot_nuoc_mat","source":"remote","type":"static_content","text":"Rớt nước mắt","colors":["#1CB5E0","#000046"],"textColor":"#FFFFFF","icon":"😭","hours":null},{"id":"caption:tien_dinh","source":"remote","type":"static_content","text":"Tiền đình","colors":["#FF9A8B","#FF6A88"],"textColor":"#FFFFFF","icon":"🌪️","hours":null},{"id":"caption:nao_bao_tri","source":"remote","type":"static_content","text":"não đang bảo trì","colors":["#B8E0D2","#D8EAD8","#C9D9F0"],"textColor":"#35564F","icon":"🧠","hours":null},{"id":"caption:overthinking_vai_chuong","source":"remote","type":"static_content","text":"Overthinking vai chưởng","colors":["#2C3E50","#4CA1AF"],"textColor":"#FFFFFFE6","icon":"🤯","hours":null},{"id":"caption:tram_cam_nhe","source":"remote","type":"static_content","text":"Trầm cảm nhẹ","colors":["#1F1C2C","#928DAB"],"textColor":"#FFFFFFE6","icon":"🫠","hours":null},{"id":"caption:khong_cam_xuc","source":"remote","type":"static_content","text":"Không cảm xúc","colors":["#434343","#000000"],"textColor":"#FFFFFFE6","icon":"🗿","hours":null},{"id":"caption:mieng_cuoi_long_khong","source":"remote","type":"static_content","text":"miệng cười nhưng lòng thì không","colors":["#526A82","#8CA6B8","#D5E3E8"],"textColor":"#233746","icon":"🙂","hours":null},{"id":"caption:hom_nay_toi_buon","source":"remote","type":"static_content","text":"hôm nay tôi buồn","colors":["#141E30","#243B55"],"textColor":"#FFFFFF","icon":"🥀","hours":null},{"id":"caption:dem_nay_noi_buon","source":"remote","type":"static_content","text":"đêm nay ai ôm nỗi buồn","colors":["#283B66","#526C9E","#A9C1D9"],"textColor":"#FFFFFF","icon":"🌙","hours":null},{"id":"caption:em_on_ap_luc","source":"remote","type":"static_content","text":"em ổn, ổn áp lực","colors":["#FFB26B","#FFD08A","#FFF0B5"],"textColor":"#70401F","icon":"🥲","hours":null},{"id":"caption:mot_minh","source":"remote","type":"static_content","text":"thôi thì mình lại một mình","colors":["#AEB8D1","#C7C7DF","#DED0E0"],"textColor":"#45475F","icon":"🫂","hours":null},{"id":"caption:nan_nhan","source":"remote","type":"static_content","text":"tui là nạn nhân","colors":["#F3C7D9","#F6D9D0","#E5CFF0"],"textColor":"#70495D","icon":"🥹","hours":null},{"id":"caption:ai_cuu_tui","source":"remote","type":"static_content","text":"òi ai cứu tui","colors":["#F0B6B6","#F5D0C3","#E8C6DE"],"textColor":"#6A4248","icon":"✦","hours":null},{"id":"caption:song_gio_phu_doi_trai","source":"remote","type":"static_content","text":"Sóng gió phủ đời trai","colors":["#3A1C71","#D76D77"],"textColor":"#FFFFFFE6","icon":"🌪️","hours":null},{"id":"caption:thuong_nguoi_khong_thuong","source":"remote","type":"static_content","text":"thương người không thương mình","colors":["#C8A6C4","#D9B9D0","#E7C8D6"],"textColor":"#5D3F59","icon":"💔","hours":null},{"id":"caption:tu_da_tinh","source":"remote","type":"static_content","text":"lại tự mình đa tình","colors":["#52658F","#9A8FBF","#F2B6B8"],"textColor":"#373653","icon":"🫠","hours":null},{"id":"caption:khong_du_tot","source":"remote","type":"static_content","text":"chắc tại mình không đủ tốt","colors":["#AFC6D8","#C8D5E2","#E0D1DE"],"textColor":"#455467","icon":"✦","hours":null},{"id":"caption:hy_vong_that_vong","source":"remote","type":"static_content","text":"một chút hy vọng, một đống thất vọng","colors":["#8E354A","#C45D69","#F0B6A8"],"textColor":"#FFFFFF","icon":"🥀","hours":null},{"id":"caption:het_duyen_het_thuong","source":"remote","type":"static_content","text":"hết duyên hay hết thương?","colors":["#334E68","#627D98","#BCCCDC"],"textColor":"#FFFFFF","icon":"💭","hours":null},{"id":"caption:nguoi_vui_nho","source":"remote","type":"static_content","text":"người vui có nhớ người buồn không","colors":["#455A64","#78909C","#CFD8DC"],"textColor":"#FFFFFF","icon":"🩶","hours":null},{"id":"caption:da_xem_chua_rep","source":"remote","type":"static_content","text":"đã xem, chưa rep, đã đau","colors":["#2979FF","#64B5F6","#BBDEFB"],"textColor":"#15345C","icon":"📱","hours":null},{"id":"caption:dung_im_lang","source":"remote","type":"static_content","text":"đừng im lặng với em mà","colors":["#FF8FA3","#FFB3C6","#FFE0E9"],"textColor":"#812D49","icon":"🥺","hours":null},{"id":"caption:nho_thi_nho","source":"remote","type":"static_content","text":"nhớ thì nhớ, quay lại thì thôi","colors":["#E5A642","#F4CB78","#FFF0C2"],"textColor":"#633F13","icon":"🙂","hours":null},{"id":"caption:em_hong_doi","source":"remote","type":"static_content","text":"em hong có dỗi, em chỉ buồn","colors":["#65A30D","#A3C957","#E2F0B0"],"textColor":"#2F4712","icon":"🥲","hours":null},{"id":"caption:doi_roi","source":"remote","type":"static_content","text":"Dỗi rồi","colors":["#FF5F6D","#FFC371"],"textColor":"#FFFFFF","icon":"😤","hours":null},{"id":"caption:dung_choc_be","source":"remote","type":"static_content","text":"thui mừ đừng có chọc bé","colors":["#F1BDD0","#F8DCE5","#E8D1F2"],"textColor":"#70475D","icon":"🥺","hours":null},{"id":"caption:dung_lam_be_quao","source":"remote","type":"static_content","text":"đừng có làm bé quạo","colors":["#FF8A5B","#FFB36B","#FFE3A3"],"textColor":"#71351F","icon":"😾","hours":null},{"id":"caption:xin_lui_duoc_chua","source":"remote","type":"static_content","text":"Xin lũi được chưa","colors":["#F6D365","#FDA085"],"textColor":"#000000","icon":"🥺","hours":null},{"id":"caption:biet_roi_kho","source":"remote","type":"static_content","text":"bíc gòi khổ lém","colors":["#FF7A59","#FFAD73","#FFE0A3"],"textColor":"#71351F","icon":"🥲","hours":null},{"id":"caption:hong_be_oi","source":"remote","type":"static_content","text":"hong bé ơi","colors":["#58C9A5","#A4E6C8","#E0F7D9"],"textColor":"#205844","icon":"🥹","hours":null},{"id":"caption:khum_biet_nua","source":"remote","type":"static_content","text":"khum có bíc nữa","colors":["#5367C5","#8F9FE8","#D5D8FF"],"textColor":"#29346F","icon":"🫠","hours":null},{"id":"caption:cai_deo_ma","source":"remote","type":"static_content","text":"cái đéo má ??","colors":["#FF6B6B","#FF8E53","#FFD166"],"textColor":"#542323","icon":"🤬","hours":null},{"id":"caption:cai_gi_vay_troi","source":"remote","type":"static_content","text":"Cái gì vậy trời","colors":["#FF512F","#FF8C42","#FFD166"],"textColor":"#672016","icon":"❗","hours":null},{"id":"caption:khong_the_tin_noi","source":"remote","type":"static_content","text":"Không thể tin nổi","colors":["#3867FF","#725CFF","#B9A5FF"],"textColor":"#FFFFFF","icon":"❓","hours":null},{"id":"caption:vl_m_oi","source":"remote","type":"static_content","text":"vl m ơi?","colors":["#20212D","#51566D","#A8B4C9"],"textColor":"#FFFFFF","icon":"😳","hours":null},{"id":"caption:ua_alo","source":"remote","type":"static_content","text":"Ủa alo","colors":["#FFB347","#FFD166","#FFF0A8"],"textColor":"#654018","icon":"✦","hours":null},{"id":"caption:alo_gi_da","source":"remote","type":"static_content","text":"Ủa alo, gì dạ?","colors":["#00A896","#55CDB5","#B8F0D8"],"textColor":"#104B45","icon":"😭","hours":null},{"id":"caption:ho","source":"remote","type":"static_content","text":"hỏ?","colors":["#E63946","#F07167","#FFB4A2"],"textColor":"#681D2A","icon":"🤨","hours":null},{"id":"caption:lai_phai_lo","source":"remote","type":"static_content","text":"lại phải lọ","colors":["#70C1B3","#B7E4A8","#F9F7A8"],"textColor":"#294B42","icon":"🫠","hours":null},{"id":"caption:noi_chuyen_met","source":"remote","type":"static_content","text":"nói chuyện nghe mắc mệt","colors":["#6D597A","#9A789D","#D5B8D2"],"textColor":"#FFFFFF","icon":"🫠","hours":null},{"id":"caption:het_noi_noi","source":"remote","type":"static_content","text":"đúng là hết nói nổi","colors":["#52734D","#86A873","#D5E6A8"],"textColor":"#263D27","icon":"🙄","hours":null},{"id":"caption:chan_bo_may_di","source":"remote","type":"static_content","text":"Chan bố mày đi","colors":["#6A0572","#AB1745","#FF7B54"],"textColor":"#FFFFFF","icon":"🙄","hours":null},{"id":"caption:tuyet_doi_khong_nghe","source":"remote","type":"static_content","text":"Tuyệt đối không nghe","colors":["#FF416C","#FF4B2B"],"textColor":"#FFFFFFE6","icon":"🙉","hours":null},{"id":"caption:khong_thay_khong_nghe","source":"remote","type":"static_content","text":"không biết, không thấy, không nghe","colors":["#C4D9CB","#E5E6D0","#F3D9C5"],"textColor":"#425348","icon":"🙈","hours":null},{"id":"caption:noi_it_lo","source":"remote","type":"static_content","text":"nói ít thôi, lộ hết bây giờ","colors":["#145A64","#398A8C","#B8E0D2"],"textColor":"#12383D","icon":"🤫","hours":null},{"id":"caption:nguoi_im_lang_gap_nguoi_hay_noi","source":"remote","type":"static_content","text":"Người im lặng gặp người hay nói","colors":["#232526","#414345","#6C7A89","#B0BEC5"],"textColor":"#FFFFFFE6","icon":"🤐","hours":null},{"id":"caption:noi_het_bi_mat_thi_co_yeu_hong","source":"remote","type":"static_content","text":"Nói hết bí mật thì có yêu hong","colors":["#D8B4E2","#EAC7D8","#C4D7F2"],"textColor":"#55415F","icon":"🤫","hours":null}]},{"section":"🎨 Deadline & Tiền bạc 💸","count":13,"items":[{"id":"caption:deadline_ruot","source":"remote","type":"static_content","text":"Deadline dí tụt quần","colors":["#ED213A","#93291E"],"textColor":"#FFFFFFE6","icon":"🔥","hours":null},{"id":"caption:doi_tru_deadline","source":"remote","type":"static_content","text":"đời cho gì nhận nấy, trừ deadline","colors":["#F0D1A4","#F5E2BD","#D5D9EF"],"textColor":"#5B4A35","icon":"📚","hours":null},{"id":"caption:di_lam_vi_dam_me","source":"remote","type":"static_content","text":"Đi làm vì đam mê","colors":["#FDC830","#F37335"],"textColor":"#FFFFFF","icon":"🤡","hours":null},{"id":"caption:ca_o_ran_doc","source":"remote","type":"static_content","text":"Cả ổ rắn độc","colors":["#0F2027","#1B5E20","#66BB6A"],"textColor":"#FFFFFFE6","icon":"🐍","hours":null},{"id":"caption:nghien_cuu_khoa_hoc","source":"remote","type":"static_content","text":"Cần nạp cafein gấp","colors":["#0F2027","#2C5364"],"textColor":"#FFFFFFE6","icon":"☕","hours":null},{"id":"caption:tien_dau_ma_tieu","source":"remote","type":"static_content","text":"Tiền đâu mà tiêu","colors":["#11998E","#38EF7D"],"textColor":"#FFFFFFE6","icon":"💸","hours":null},{"id":"caption:luc_nao_co_tien_thi_moi_di_a","source":"remote","type":"static_content","text":"Lúc nào có tiền thì mới đi á","colors":["#0F2027","#203A43","#2C5364"],"textColor":"#FFFFFFE6","icon":"💸","hours":null},{"id":"caption:doc_so_tai_khoan","source":"remote","type":"static_content","text":"đọc số tài khoản","colors":["#1E90FF","#00D4FF"],"textColor":"#FFFFFFE6","icon":"💳","hours":null},{"id":"caption:co_tien_lam_phien_thien_ha","source":"remote","type":"static_content","text":"Có tiền làm phiền thiên hạ","colors":["#BFA06A","#E8D5AD","#F6EBDD"],"textColor":"#493824","icon":"💰","hours":null},{"id":"caption:co_tien_noi_tiep","source":"remote","type":"static_content","text":"có tiền thì nói chuyện tiếp","colors":["#075E54","#16A085","#B7E4C7"],"textColor":"#FFFFFF","icon":"💸","hours":null},{"id":"caption:doc_lap_tai_chinh","source":"remote","type":"static_content","text":"độc lập tài chính, độc thân tình cảm","colors":["#B8C8B3","#D9DFC5","#EAD9B7"],"textColor":"#405340","icon":"💰","hours":null},{"id":"caption:cu_tu_tu_khoai_se_nhu","source":"remote","type":"static_content","text":"Cứ từ từ khoai sẽ nhừ","colors":["#56AB2F","#A8E063"],"textColor":"#000000E6","icon":"🥔","hours":null},{"id":"caption:kiem_tra_nhan_pham","source":"remote","type":"static_content","text":"Kiểm tra nhân phẩm","colors":["#654EA3","#EAAFC8"],"textColor":"#FFFFFFE6","icon":"🎲","hours":null}]},{"section":"🎨 Daily & Đời sống ☕","count":33,"items":[{"id":"caption:ngay_moi_vui_ve","source":"remote","type":"static_content","text":"Ngày mới vui vẻ","colors":["#FFB703","#FFD166","#FFF0A8"],"textColor":"#69420A","icon":"☀️","hours":null},{"id":"caption:coffee_time","source":"remote","type":"static_content","text":"Coffee Time!","colors":["#4E342E","#8D6E63"],"textColor":"#FFFFFFE6","icon":"☕","hours":null},{"id":"caption:matcha_latte","source":"remote","type":"static_content","text":"Matcha Latte 🍵","colors":["#C8E6C9","#A5D6A7","#81C784"],"textColor":"#1B5E20E6","icon":"🍃","hours":null},{"id":"caption:mixue_time","source":"remote","type":"static_content","text":"Mixue Time!","colors":["#FFF9C4","#F8BBD0"],"textColor":"#000000E6","icon":"🍦","hours":null},{"id":"caption:tien_mua_tra_sua","source":"remote","type":"static_content","text":"tiền không mua được tất cả, nhưng mua được trà sữa","colors":["#D7B77D","#EAD6AA","#F5E7CC"],"textColor":"#5D472B","icon":"🧋","hours":null},{"id":"caption:an_com_chua","source":"remote","type":"static_content","text":"Ăn cơm chưa?","colors":["#FF9800","#F57C00"],"textColor":"#FFFFFFE6","icon":"🍽️","hours":null},{"id":"caption:dinner_time","source":"remote","type":"static_content","text":"Dinner Time!","colors":["#FFCCBC","#FF8A80"],"textColor":"#FFFFFFE6","icon":"🍽️","hours":null},{"id":"caption:di_choi_khong","source":"remote","type":"static_content","text":"Đi chơi không?","colors":["#E91E63","#C2185B"],"textColor":"#FFFFFFE6","icon":"✈️","hours":null},{"id":"caption:tuyet_voi_uong_nao","source":"remote","type":"static_content","text":"tuyệt vời, uống nào!","colors":["#F0C58E","#F5D9A9","#EBC6B8"],"textColor":"#65462D","icon":"🥂","hours":null},{"id":"caption:shopping_time","source":"remote","type":"static_content","text":"Shopping Time!","colors":["#B3E5FC","#FFFFFF"],"textColor":"#000000E6","icon":"🛍️","hours":null},{"id":"caption:cinema_time","source":"remote","type":"static_content","text":"Cinema Time!","colors":["#1A237E","#455A64"],"textColor":"#FFFFFFE6","icon":"🎬","hours":null},{"id":"caption:tuyet_doi_dien_anh","source":"remote","type":"static_content","text":"Tuyệt đối điện ảnh","colors":["#455A64","#263238"],"textColor":"#FFFFFFE6","icon":"📷","hours":null},{"id":"caption:qua_la_dien_anh","source":"remote","type":"static_content","text":"Quá là điện ảnh","colors":["#26A69A","#00897B"],"textColor":"#FFFFFFE6","icon":"📷","hours":null},{"id":"caption:locket_time","source":"remote","type":"static_content","text":"Locket Time!","colors":["#ECEFF1","#B3E5FC"],"textColor":"#000000E6","icon":"📷","hours":null},{"id":"caption:chilling_time","source":"remote","type":"static_content","text":"Chilling Time!","colors":["#E1BEE7","#F8BBD0"],"textColor":"#FFFFFFE6","icon":"🌴","hours":null},{"id":"caption:graduation_day","source":"remote","type":"static_content","text":"Happy Graduation Day!","colors":["#1A237E","#283593"],"textColor":"#FFFFFFE6","icon":"🎓","hours":null},{"id":"caption:bien_oiiii","source":"remote","type":"static_content","text":"Biển ơiiii","colors":["#56CFE1","#72EFDD","#B8F3FF"],"textColor":"#124559","icon":"🌊","hours":null},{"id":"caption:hoi_chieu_troi_mua","source":"remote","type":"static_content","text":"Hồi chiều trời mưa...","colors":["#546E7A","#263238"],"textColor":"#FFFFFFE6","icon":"🌧️","hours":null},{"id":"caption:rainy_day","source":"remote","type":"static_content","text":"Rainy Day ☕🌧️","colors":["#6D4C41","#8D6E63","#BCAAA4"],"textColor":"#FFFFFFE6","icon":"☕","hours":null},{"id":"caption:cam_lanh","source":"remote","type":"static_content","text":"Cảm lạnh","colors":["#2193B0","#6DD5ED"],"textColor":"#FFFFFF","icon":"🤧","hours":null},{"id":"caption:bau_troi_da_ly_huong","source":"remote","type":"static_content","text":"nhìn bầu trời màu dạ lý hương","colors":["#B8A1D9","#D8C6E8","#A9B8E8"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:night_vibes","source":"remote","type":"static_content","text":"Night Vibes 🌌","colors":["#B993D6","#8CA6DB","#C9B1FF"],"textColor":"#FFFFFFE6","icon":"🪐","hours":null},{"id":"caption:2am_thoughts","source":"remote","type":"static_content","text":"2:00 AM Thoughts 🌙","colors":["#0F2027","#203A43","#2C5364"],"textColor":"#FFFFFFE6","icon":"✦","hours":"1h–3h"},{"id":"caption:ngu_ngon","source":"remote","type":"static_content","text":"Ngủ ngon","colors":["#3F51B5","#1A237E"],"textColor":"#FFFFFFE6","icon":"✦","hours":null},{"id":"caption:sweet_dream","source":"remote","type":"static_content","text":"Sweet Dream 🧊","colors":["#A1C4FD","#C2E9FB","#E0F7FA"],"textColor":"#1A237EE6","icon":"☁️","hours":null},{"id":"caption:nhiem_vu_di_ngu","source":"remote","type":"static_content","text":"nhiệm vụ hệ thống: đi ngủ","colors":["#172554","#334EAC","#91A7FF"],"textColor":"#FFFFFF","icon":"🫡","hours":null},{"id":"caption:da_den_luc_tat_nguon","source":"remote","type":"static_content","text":"đã đến lúc tắt nguồn","colors":["#283593","#5C6BC0","#B3C5FF"],"textColor":"#FFFFFF","icon":"😴","hours":null},{"id":"caption:nao_nghi_lam_tay_van_online","source":"remote","type":"static_content","text":"não nghỉ làm, tay vẫn online","colors":["#FF6B35","#FF9F1C","#FFE0A3"],"textColor":"#672812","icon":"🤡","hours":null},{"id":"caption:buon_ngu_chua_chiu_ngu","source":"remote","type":"static_content","text":"buồn ngủ nhưng chưa chịu ngủ","colors":["#7B2CBF","#B185DB","#E0C3FC"],"textColor":"#39204F","icon":"🫠","hours":null},{"id":"caption:pin_nguoi_dung_con_1","source":"remote","type":"static_content","text":"cảnh báo: pin người dùng còn 1%","colors":["#D62828","#F77F00","#FCBF49"],"textColor":"#651515","icon":"🚨","hours":null},{"id":"caption:nhiem_vu_hom_nay_nam_im","source":"remote","type":"static_content","text":"nhiệm vụ hôm nay: nằm im","colors":["#168AAD","#52B69A","#D9ED92"],"textColor":"#17483F","icon":"🛌","hours":null},{"id":"caption:mai_tinh_nay_ngu","source":"remote","type":"static_content","text":"mai tính, nay ngủ","colors":["#343A40","#6C757D","#ADB5BD"],"textColor":"#FFFFFF","icon":"💀","hours":null},{"id":"caption:offline_de_hoi_sinh","source":"remote","type":"static_content","text":"offline để hồi sinh","colors":["#006D77","#83C5BE","#EDF6F9"],"textColor":"#164E52","icon":"💤","hours":null}]},{"section":"🎨 Chứng nhận của Locket","count":8,"items":[{"id":"caption:locket_cuti","source":"remote","type":"static_content","text":"Locket xác nhận bạn cutii","colors":["#35B5E8","#19A1D8"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:locket_xinh","source":"remote","type":"static_content","text":"Locket xác nhận bạn xjnh gái","colors":["#FFD45C","#F5B91E"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:locket_dep","source":"remote","type":"static_content","text":"Locket xác nhận bạn đẹp chai","colors":["#258DEB","#1672D4"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:locket_dangiu","source":"remote","type":"static_content","text":"Locket xác nhận bạn dangiu","colors":["#FF638B","#F44772"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:gai_dep","source":"remote","type":"static_content","text":"Đã xác minh bạn là gái đẹp","colors":["#FF91AE","#F8759B"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:trai_dep","source":"remote","type":"static_content","text":"Đã xác minh bạn là trai đẹp","colors":["#4A9FEF","#267DD7"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:be_ngoan","source":"remote","type":"static_content","text":"Đã xác nhận bạn là bé ngoan","colors":["#E9B9C5","#D9A4B3"],"textColor":"#FFFFFF","icon":"✦","hours":null},{"id":"caption:tuyen_duong","source":"remote","type":"static_content","text":"Locket tuyên dương bạn cute","colors":["#D94A77","#B82D59"],"textColor":"#FFFFFF","icon":"✦","hours":null}]}];
+      const htmlEl = document.documentElement;
+
+      // Theme toggle with localStorage
+      const themeBtn = document.getElementById('themeBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        try { localStorage.setItem('locket_docs_theme', theme); } catch (e) {}
+        themeIcon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('locket_docs_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {}
+      applyTheme(savedTheme);
+      themeBtn.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+      // Mobile drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      function closeDrawer() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      document.getElementById('menuBtn').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      sidebar.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+
+      // Collapsible sidebar groups
+      document.querySelectorAll('.nav-group-btn').forEach((btn) => {
+        btn.addEventListener('click', () => btn.parentElement.classList.toggle('collapsed'));
+      });
+
+      // Tabs
+      document.querySelectorAll('#configTabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('#configTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#configTabs .tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
+        });
+      });
+
+      // Copy buttons
+      function flashCopied(btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      }
+      document.querySelectorAll('[data-copy], [data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy !== undefined
+            ? btn.dataset.copy
+            : document.getElementById(btn.dataset.copyTarget).textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          flashCopied(btn);
+        });
+      });
+
+      // Interactive Caption Explorer
+      const explorer = document.getElementById('captionExplorer');
+      const captionSearch = document.getElementById('captionSearch');
+      const toggleAllBtn = document.getElementById('toggleAllCaptions');
+      let allExpanded = false;
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderCaptions(query) {
+        const q = (query || '').trim().toLowerCase();
+        const html = [];
+        CAPTIONS.forEach((group, idx) => {
+          const matched = q
+            ? group.items.filter((it) => it.text.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || group.section.toLowerCase().includes(q))
+            : group.items;
+          if (!matched.length) return;
+          const isOpen = q ? true : (allExpanded || idx < 2);
+          const pills = matched.map((it) => {
+            const bg = it.colors && it.colors.length > 1
+              ? 'linear-gradient(135deg, ' + it.colors.join(', ') + ')'
+              : (it.colors && it.colors[0] ? it.colors[0] : 'var(--bg-subtle)');
+            const fg = it.colors ? it.textColor : 'var(--text)';
+            const meta = it.hours ? ' <small>(' + escHtml(it.hours) + ')</small>' : '';
+            return '<span class="cap-pill" style="background:' + escHtml(bg) + ';color:' + escHtml(fg) + '" title="' + escHtml(it.id) + '">'
+              + (it.icon ? '<span>' + escHtml(it.icon) + '</span>' : '')
+              + '<span>' + escHtml(it.text) + '</span>' + meta + '</span>';
+          }).join('');
+          html.push(
+            '<div class="accordion' + (isOpen ? ' open' : '') + '">' +
+              '<button class="accordion-head" type="button">' +
+                '<span>' + escHtml(group.section) + '</span>' +
+                '<span class="badge">' + matched.length + (q ? '/' + group.count : '') + '</span>' +
+              '</button>' +
+              '<div class="accordion-body"><div class="pill-wrap">' + pills + '</div></div>' +
+            '</div>'
+          );
+        });
+        explorer.innerHTML = html.length ? html.join('') : '<p style="color:var(--text-muted);font-size:0.9rem">Không tìm thấy caption nào khớp từ khóa.</p>';
+        explorer.querySelectorAll('.accordion-head').forEach((btn) => {
+          btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+        });
+      }
+      renderCaptions('');
+      captionSearch.addEventListener('input', (e) => renderCaptions(e.target.value));
+      toggleAllBtn.addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        toggleAllBtn.textContent = allExpanded ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+        renderCaptions(captionSearch.value);
+      });
+
+      // Scroll-spy for TOC and Left Sidebar
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
+      const sideLinks = Array.from(document.querySelectorAll('#sidebar .nav-list a'));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          sideLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+        });
+      }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+      sections.forEach((s) => obs.observe(s));
+
+      // Global Search Modal (Ctrl+K / /)
+      const searchModal = document.getElementById('searchModal');
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+      const searchIndex = sections.map((s) => ({
+        id: '#' + s.id,
+        title: (s.querySelector('h1, h2') || { textContent: s.id }).textContent.replace('#', '').trim(),
+        body: s.textContent.replace(/s+/g, ' ').trim().slice(0, 140),
+        full: s.textContent.toLowerCase(),
+      }));
+      function renderSearch(q) {
+        const term = (q || '').trim().toLowerCase();
+        const matches = term ? searchIndex.filter((i) => i.title.toLowerCase().includes(term) || i.full.includes(term)) : searchIndex;
+        searchResults.innerHTML = matches.length
+          ? matches.map((m) => '<a class="search-item" href="' + m.id + '"><div class="search-item-title">' + escHtml(m.title) + '</div><div class="search-item-sub">' + escHtml(m.body) + '...</div></a>').join('')
+          : '<div style="padding:1rem;color:var(--text-muted);font-size:0.88rem">Không tìm thấy kết quả.</div>';
+        searchResults.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSearch));
+      }
+      function openSearch() { searchModal.classList.add('open'); searchInput.value = ''; renderSearch(''); setTimeout(() => searchInput.focus(), 10); }
+      function closeSearch() { searchModal.classList.remove('open'); }
+      document.getElementById('searchBtn').addEventListener('click', openSearch);
+      searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
+      searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        else if (e.key === 'Escape') { closeSearch(); closeDrawer(); }
+        else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); openSearch();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
