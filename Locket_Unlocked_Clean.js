@@ -78,8 +78,17 @@
             return {};
         }
 
+        var isQuanX = typeof $task !== "undefined";
+        var okStatus = isQuanX ? "HTTP/1.1 200 OK" : 200;
+        function isStatus304Response(resp) {
+            if (!resp) return false;
+            var s = resp.status;
+            if (s === 304 || s === "304") return true;
+            return typeof s === "string" && /^HTTP\/\d(?:\.\d)?\s+304(?:\s|$)/i.test(s);
+        }
+
         var obj = {};
-        var isRawEmptyOr304 = !$response || !$response.body || typeof $response.body !== "string" || $response.body.trim() === "" || $response.status === 304 || $response.status === "304";
+        var isRawEmptyOr304 = !$response || !$response.body || typeof $response.body !== "string" || $response.body.trim() === "" || isStatus304Response($response);
         if (isRawEmptyOr304) {
             obj = { state: "UPDATE", entries: {} };
         } else {
@@ -107,9 +116,6 @@
             obj.state = "UPDATE";
             if (!obj.entries || typeof obj.entries !== "object" || Array.isArray(obj.entries)) {
                 obj.entries = {};
-            }
-            if (!obj.templateVersion) {
-                obj.templateVersion = String(Math.floor(Date.now() / 1000));
             }
         }
         var activeGroups = Object.keys(LOCKET_OPTIONS).filter(function (group) {
@@ -139,6 +145,9 @@
             app_icon_picker: "appearance", profile_badge: "appearance",
             locket_views: "social", unlimited_friends: "social", streak_recovery: "social"
         };
+        function isPlainObject(value) {
+            return !!value && typeof value === "object" && !Array.isArray(value);
+        }
         function applyFeatureOverrides(key, encoded) {
             var overrides = JSON.parse(encoded);
             var keys = Object.keys(overrides);
@@ -146,29 +155,54 @@
                 return LOCKET_OPTIONS[featureGroups[name] || "other"] === true;
             });
             if (!enabled.length) return;
-            if (enabled.length === keys.length) {
-                obj.entries[key] = encoded;
-                return;
-            }
             var original = {};
             if (Object.prototype.hasOwnProperty.call(obj.entries, key)) {
                 try {
                     original = JSON.parse(obj.entries[key]);
-                    if (!original || typeof original !== "object" || Array.isArray(original)) return;
+                    if (!isPlainObject(original)) {
+                        if (enabled.length === keys.length) obj.entries[key] = encoded;
+                        return;
+                    }
                 } catch (e) {
-                    // Cannot safely preserve disabled features in an opaque value.
+                    if (enabled.length === keys.length) obj.entries[key] = encoded;
                     return;
                 }
             }
             enabled.forEach(function (name) { original[name] = overrides[name]; });
             obj.entries[key] = JSON.stringify(original);
         }
+        function mergeOverrideValue(key, value) {
+            if (!Object.prototype.hasOwnProperty.call(obj.entries, key) || typeof value !== "string") {
+                return value;
+            }
+            var first = value.charAt(0);
+            if (first !== "{" && !(key === "overlay_dynamic_captions" && first === "[")) {
+                return value;
+            }
+            try {
+                var existing = JSON.parse(obj.entries[key]);
+                var next = JSON.parse(value);
+                if (isPlainObject(existing) && isPlainObject(next)) {
+                    return JSON.stringify(Object.assign({}, existing, next));
+                }
+                if (key === "overlay_dynamic_captions" && Array.isArray(existing) && Array.isArray(next)) {
+                    var merged = next.slice();
+                    existing.forEach(function (item) {
+                        if (typeof item === "string" && merged.indexOf(item) < 0) merged.push(item);
+                    });
+                    return JSON.stringify(merged);
+                }
+            } catch (e) {
+                // Non-JSON or incompatible upstream value: fall back to override value.
+            }
+            return value;
+        }
         function applyOverrides(values) {
             Object.keys(values).forEach(function (key) {
                 if (key === "feature_gates" || key === "upsell_features") {
                     applyFeatureOverrides(key, values[key]);
                 } else if (LOCKET_OPTIONS[groupForKey(key)] === true) {
-                    obj.entries[key] = values[key];
+                    obj.entries[key] = mergeOverrideValue(key, values[key]);
                 }
             });
         }
@@ -944,7 +978,7 @@
         }
         details.push("config-tag=" + hash.toString(16));
         logStatus("response rewritten: " + details.join("; ") + "; device behavior unverified");
-        var result = { body: rewrittenBody, headers: responseHeaders, status: 200 };
+        var result = { body: rewrittenBody, headers: responseHeaders, status: okStatus };
         return result;
     }
 

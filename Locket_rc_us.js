@@ -63,8 +63,26 @@ function rewriteConfigRequest() {
     // Typed arrays/ArrayBuffers are opaque bytes, not decoded JSON objects.
     if (decoded && Object.prototype.toString.call(decoded) === "[object Object]") {
         var body = Object.assign({}, decoded);
-        body.country_code = "us";
-        body.time_zone = "America/New_York";
+        var hasCamelCountry = Object.prototype.hasOwnProperty.call(body, "countryCode");
+        var hasSnakeCountry = Object.prototype.hasOwnProperty.call(body, "country_code");
+        if (hasCamelCountry && hasSnakeCountry) {
+            delete body.country_code;
+            body.countryCode = "US";
+        } else if (hasCamelCountry) {
+            body.countryCode = "US";
+        } else {
+            body.country_code = "us";
+        }
+        var hasCamelTz = Object.prototype.hasOwnProperty.call(body, "timeZone");
+        var hasSnakeTz = Object.prototype.hasOwnProperty.call(body, "time_zone");
+        if (hasCamelTz && hasSnakeTz) {
+            delete body.time_zone;
+            body.timeZone = "America/New_York";
+        } else if (hasCamelTz) {
+            body.timeZone = "America/New_York";
+        } else {
+            body.time_zone = "America/New_York";
+        }
         Object.keys(headers).forEach(function (key) {
             var lower = key.toLowerCase();
             if (lower === "content-length" || lower === "content-encoding") {

@@ -11,7 +11,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const scripts = ['Locket.js', 'del_header.js', 'Locket_Unlocked_Clean.js', 'Locket_rc_us.js'];
 
 // Run only local source with mocked proxy globals. No network or device access.
-function execute(file, { headers = { 'User-Agent': 'Locket/1.0' }, responseHeaders, responseStatus, body = '{"state":"UPDATE","entries":{}}', requestBody, method = 'POST', url = 'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch', logs = [], options, argument, notification, persistentStore, now } = {}) {
+function execute(file, { headers = { 'User-Agent': 'Locket/1.0' }, responseHeaders, responseStatus, body = '{"state":"UPDATE","entries":{}}', requestBody, method = 'POST', url = 'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch', logs = [], options, argument, notification, persistentStore, now, task } = {}) {
   const completions = [];
   let source = read(file);
   if (options) source = source.replace('function rewriteLocketConfig()',
@@ -23,6 +23,7 @@ function execute(file, { headers = { 'User-Agent': 'Locket/1.0' }, responseHeade
   vm.runInNewContext(source, {
     ...(argument === undefined ? {} : { $argument: argument }),
     ...(DateShim === undefined ? {} : { Date: DateShim }),
+    ...(task === undefined ? {} : { $task: task }),
     $notification: notification,
     $persistentStore: persistentStore,
     $request: { headers, method, body: requestBody, url },
@@ -46,7 +47,7 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=27(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=28(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
     const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
@@ -502,7 +503,7 @@ test('optional diagnostic module activates only the two existing RC rules and in
   for (const line of lines) {
     const scriptUrl = new URL(line.match(/script-path=([^,\s]+)/)[1]);
     assert.equal(scriptUrl.origin, 'https://raw.githubusercontent.com');
-    assert.equal(scriptUrl.search, '?v=27-diag');
+    assert.equal(scriptUrl.search, '?v=28-diag');
     const file = scriptUrl.pathname.split('/').pop();
     const notifications = [];
     const argument = line.match(/argument="([^"]+)"/)[1];
@@ -890,7 +891,7 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
 
   const remoteForced = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"NO_CHANGE"}', now: fixedNow }).body);
   assert.equal(remoteForced.state, 'UPDATE');
-  assert.equal(remoteForced.templateVersion, String(Math.floor(fixedNow / 1000)));
+  assert.equal(Object.hasOwn(remoteForced, 'templateVersion'), false);
   assert.equal(Object.hasOwn(remoteForced, 'Attention'), false);
 
   const remotePreserved = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"UPDATE","templateVersion":"42","entries":{}}', now: fixedNow }).body);
@@ -915,12 +916,69 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
 
   for (const cfg of ['Locket_15s.conf', 'Locket_15s_Direct.conf', 'Locket_15s.sgmodule', 'Locket_15s.plugin', 'Locket_15s.snippet', 'Locket_15s.stoverride']) {
     const txt = read(cfg);
-    assert.ok(!txt.includes('?v=26'), `${cfg} still references v=26`);
-    assert.ok(txt.includes('?v=27'), `${cfg} should reference v=27`);
+    assert.ok(!txt.includes('?v=26') && !txt.includes('?v=27'), `${cfg} still references old version`);
+    assert.ok(txt.includes('?v=28'), `${cfg} should reference v=28`);
   }
-  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=27'));
-  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=27-diag'));
+  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=28'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=28-diag'));
   assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('max-size=-1'));
+});
+
+test('v28 regression: Quantumult X status format, upstream JSON merging, and camelCase RC request keys', () => {
+  const qxRc = execute('Locket_Unlocked_Clean.js', { task: {}, responseStatus: 'HTTP/1.1 304 Not Modified', body: '' });
+  assert.equal(qxRc.status, 'HTTP/1.1 200 OK');
+  assert.equal(JSON.parse(qxRc.body).state, 'UPDATE');
+
+  const qxRev = execute('Locket.js', { task: {}, responseStatus: 'HTTP/1.1 304 Not Modified', body: '' });
+  assert.equal(qxRev.status, 'HTTP/1.1 200 OK');
+  assert.ok(JSON.parse(qxRev.body).subscriber.entitlements.Gold);
+
+  const merged = JSON.parse(execute('Locket_Unlocked_Clean.js', {
+    body: JSON.stringify({
+      state: 'UPDATE',
+      templateVersion: '1234',
+      entries: {
+        feature_gates: JSON.stringify({ new_server_gate: 'enabled', long_captions: 'disabled' }),
+        upsell_features: JSON.stringify({ new_upsell_flag: true, camera_roll: false }),
+        camera: JSON.stringify({ new_camera_field: 'keep_me', max_duration: 3 }),
+        camera_roll: JSON.stringify({ new_roll_field: 99, max_duration: 3 }),
+        live_photos: JSON.stringify({ new_live_field: true, capture: false }),
+        overlays_v2_config: JSON.stringify({ new_overlay_flag: 'keep', suggestions_enabled: false }),
+        overlay_dynamic_captions: JSON.stringify(['standard', 'brand_new_server_caption'])
+      }
+    })
+  }).body);
+  assert.equal(merged.templateVersion, '1234');
+  assert.equal(JSON.parse(merged.entries.feature_gates).new_server_gate, 'enabled');
+  assert.equal(JSON.parse(merged.entries.feature_gates).long_captions, 'enabled');
+  assert.equal(JSON.parse(merged.entries.upsell_features).new_upsell_flag, true);
+  assert.equal(JSON.parse(merged.entries.upsell_features).camera_roll, true);
+  assert.equal(JSON.parse(merged.entries.camera).new_camera_field, 'keep_me');
+  assert.equal(JSON.parse(merged.entries.camera).max_duration, 15);
+  assert.equal(JSON.parse(merged.entries.camera_roll).new_roll_field, 99);
+  assert.equal(JSON.parse(merged.entries.camera_roll).max_duration, 15);
+  assert.equal(JSON.parse(merged.entries.live_photos).new_live_field, true);
+  assert.equal(JSON.parse(merged.entries.live_photos).capture, true);
+  assert.equal(JSON.parse(merged.entries.overlays_v2_config).new_overlay_flag, 'keep');
+  assert.equal(JSON.parse(merged.entries.overlays_v2_config).suggestions_enabled, true);
+  assert.ok(JSON.parse(merged.entries.overlay_dynamic_captions).includes('brand_new_server_caption'));
+  assert.ok(JSON.parse(merged.entries.overlay_dynamic_captions).includes('link'));
+
+  const camelOut = JSON.parse(execute('Locket_rc_us.js', {
+    requestBody: JSON.stringify({ countryCode: 'VN', timeZone: 'Asia/Ho_Chi_Minh', appId: '1:test' })
+  }).body);
+  assert.equal(camelOut.countryCode, 'US');
+  assert.equal(camelOut.timeZone, 'America/New_York');
+  assert.equal(Object.hasOwn(camelOut, 'country_code'), false);
+  assert.equal(Object.hasOwn(camelOut, 'time_zone'), false);
+
+  const bothOut = JSON.parse(execute('Locket_rc_us.js', {
+    requestBody: JSON.stringify({ countryCode: 'VN', country_code: 'vn', timeZone: 'Asia/Ho_Chi_Minh', time_zone: 'Asia/Ho_Chi_Minh' })
+  }).body);
+  assert.equal(bothOut.countryCode, 'US');
+  assert.equal(bothOut.timeZone, 'America/New_York');
+  assert.equal(Object.hasOwn(bothOut, 'country_code'), false);
+  assert.equal(Object.hasOwn(bothOut, 'time_zone'), false);
 });
 
 test('304 and cached responses enforce no-store and json content-type on both endpoints', () => {

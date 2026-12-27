@@ -57,8 +57,17 @@ function rewriteRevenueCatResponse() {
     };
   }
 
+  const isQuanX = typeof $task !== 'undefined';
+  const okStatus = isQuanX ? 'HTTP/1.1 200 OK' : 200;
+  function isStatus304Response(resp) {
+    if (!resp) return false;
+    const s = resp.status;
+    if (s === 304 || s === '304') return true;
+    return typeof s === 'string' && /^HTTP\/\d(?:\.\d)?\s+304(?:\s|$)/i.test(s);
+  }
+
   let obj;
-  const isStatus304 = typeof $response !== 'undefined' && ($response.status === 304 || $response.status === "304");
+  const isStatus304 = typeof $response !== 'undefined' && isStatus304Response($response);
   const isRawEmpty = typeof $response === 'undefined' || !$response.body || typeof $response.body !== 'string' || $response.body.trim() === '';
 
   if (isStatus304 || isRawEmpty) {
@@ -211,7 +220,7 @@ function rewriteRevenueCatResponse() {
     resHeaders['content-type'] = 'application/json; charset=utf-8';
   }
   const res = {
-    status: 200,
+    status: okStatus,
     headers: resHeaders,
     body: JSON.stringify(obj)
   };
