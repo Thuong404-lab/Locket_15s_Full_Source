@@ -457,7 +457,12 @@
             poll_caption: "true",
             poll_caption_enabled: "true",
             review_caption_enabled: "true",
+            breaking_news_caption: "true",
             breaking_news_caption_enabled: "true",
+            link_caption: "true",
+            link_caption_enabled: "true",
+            quote_caption: "true",
+            quote_caption_enabled: "true",
             weather_caption_enabled: "true",
             join_community_enabled: "true",
             community_requirements: JSON.stringify({ photos_sent: 0, friends_added: 0 }),
@@ -608,6 +613,8 @@
                 {
                     section: "🎨 Decorative by Locket",
                     items: [
+                        { overlay_id: "caption:facebook_tien_thuong", source: "remote", caption: { background: { colors: ["#1877F2", "#0A4DB5"] }, icon: { data: "💙", type: "emoji" }, max_lines: 1, text: "https://www.facebook.com/tien.thuong.674774", text_color: "#FFFFFF", type: "static_content" } },
+                        { overlay_id: "caption:tiktok_tin_thuong49", source: "remote", caption: { background: { colors: ["#000000", "#FE2C55"] }, icon: { data: "🎵", type: "emoji" }, max_lines: 1, text: "TikTok: @tin.thuong49", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:up_locket_tien_thuong", source: "remote", caption: { background: { colors: ["#FB7185", "#E11D48"] }, icon: { data: "📸", type: "emoji" }, max_lines: 1, text: "Up locket Tiến Thương", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:tien_thuong_lam_ho_bai_tap_cntt", source: "remote", caption: { background: { colors: ["#0284C7", "#0369A1"] }, icon: { data: "💻", type: "emoji" }, max_lines: 1, text: "Tiến Thương nhận làm hộ bài tập ngành cntt", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:cuccuc", source: "remote", caption: { background: { colors: ["#FACC15", "#EAB308"] }, icon: { data: "🐥", type: "emoji" }, max_lines: 1, text: "Cuccuc", text_color: "#713F12", type: "static_content" } },
