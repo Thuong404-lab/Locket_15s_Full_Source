@@ -117,6 +117,9 @@
             if (!obj.entries || typeof obj.entries !== "object" || Array.isArray(obj.entries)) {
                 obj.entries = {};
             }
+            if (!obj.templateVersion) {
+                obj.templateVersion = String(Math.floor(Date.now() / 1000));
+            }
         }
         var activeGroups = Object.keys(LOCKET_OPTIONS).filter(function (group) {
             return LOCKET_OPTIONS[group] === true;
