@@ -47,7 +47,7 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=33(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=34(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
     const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
@@ -503,7 +503,7 @@ test('optional diagnostic module activates only the two existing RC rules and in
   for (const line of lines) {
     const scriptUrl = new URL(line.match(/script-path=([^,\s]+)/)[1]);
     assert.equal(scriptUrl.origin, 'https://raw.githubusercontent.com');
-    assert.equal(scriptUrl.search, '?v=33-diag');
+    assert.equal(scriptUrl.search, '?v=34-diag');
     const file = scriptUrl.pathname.split('/').pop();
     const notifications = [];
     const argument = line.match(/argument="([^"]+)"/)[1];
@@ -889,7 +889,7 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
   assert.equal(rcParsed.request_date, new Date(fixedNow).toISOString().replace(/\.\d{3}Z$/, 'Z'));
   assert.equal(Object.hasOwn(rcParsed, 'Attention'), false);
 
-  const remoteForced = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"NO_CHANGE"}', now: fixedNow }).body);
+  const remoteForced = JSON.parse(execute('Locket_Unlocked_Clean.js', { body: '{"state":"NO_CHANGE","templateVersion":"100"}', now: fixedNow }).body);
   assert.equal(remoteForced.state, 'UPDATE');
   assert.equal(remoteForced.templateVersion, String(Math.floor(fixedNow / 1000)));
   assert.equal(Object.hasOwn(remoteForced, 'Attention'), false);
@@ -917,10 +917,10 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
   for (const cfg of ['Locket_15s.conf', 'Locket_15s_Direct.conf', 'Locket_15s.sgmodule', 'Locket_15s.plugin', 'Locket_15s.snippet', 'Locket_15s.stoverride']) {
     const txt = read(cfg);
     assert.ok(!txt.includes('?v=26') && !txt.includes('?v=27'), `${cfg} still references old version`);
-    assert.ok(txt.includes('?v=33'), `${cfg} should reference v=33`);
+    assert.ok(txt.includes('?v=34'), `${cfg} should reference v=34`);
   }
-  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=33'));
-  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=33-diag'));
+  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=34'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=34-diag'));
   assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('max-size=-1'));
 });
 

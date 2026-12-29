@@ -112,12 +112,13 @@
         // Force full UPDATE with entries required: even when upstream returns
         // NO_CHANGE, EMPTY_CONFIG or missing entries, rewrite into UPDATE so that
         // 15s camera and full captions never revert to 3s default behavior.
-        if (obj.state !== "UPDATE" || !obj.entries || typeof obj.entries !== "object" || Array.isArray(obj.entries)) {
+        var wasNotUpdate = obj.state !== "UPDATE";
+        if (wasNotUpdate || !obj.entries || typeof obj.entries !== "object" || Array.isArray(obj.entries)) {
             obj.state = "UPDATE";
             if (!obj.entries || typeof obj.entries !== "object" || Array.isArray(obj.entries)) {
                 obj.entries = {};
             }
-            if (!obj.templateVersion) {
+            if (wasNotUpdate || !obj.templateVersion) {
                 obj.templateVersion = String(Math.floor(Date.now() / 1000));
             }
         }
