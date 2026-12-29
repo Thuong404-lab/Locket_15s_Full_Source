@@ -47,7 +47,7 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=29(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=30(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
     const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
@@ -278,8 +278,8 @@ test('six personal captions lead the love section and all original captions rema
   const decIndex = sections.findIndex(section => section.section === '🎨 Decorative by Locket');
   assert.ok(decIndex >= 0);
   assert.deepEqual(sections[decIndex].items.slice(0, 11).map(item => item.caption.text), [
-    'fb.com/tien.thuong.674774',
-    'TikTok: @tin.thuong49',
+    'FB Tiến Thương',
+    'TikTok tin thuong49',
     'Up locket Tiến Thương',
     'Tiến Thương nhận làm hộ bài tập ngành cntt',
     'Cuccuc',
@@ -505,7 +505,7 @@ test('optional diagnostic module activates only the two existing RC rules and in
   for (const line of lines) {
     const scriptUrl = new URL(line.match(/script-path=([^,\s]+)/)[1]);
     assert.equal(scriptUrl.origin, 'https://raw.githubusercontent.com');
-    assert.equal(scriptUrl.search, '?v=29-diag');
+    assert.equal(scriptUrl.search, '?v=30-diag');
     const file = scriptUrl.pathname.split('/').pop();
     const notifications = [];
     const argument = line.match(/argument="([^"]+)"/)[1];
@@ -919,10 +919,10 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
   for (const cfg of ['Locket_15s.conf', 'Locket_15s_Direct.conf', 'Locket_15s.sgmodule', 'Locket_15s.plugin', 'Locket_15s.snippet', 'Locket_15s.stoverride']) {
     const txt = read(cfg);
     assert.ok(!txt.includes('?v=26') && !txt.includes('?v=27'), `${cfg} still references old version`);
-    assert.ok(txt.includes('?v=29'), `${cfg} should reference v=29`);
+    assert.ok(txt.includes('?v=30'), `${cfg} should reference v=30`);
   }
-  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=29'));
-  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=29-diag'));
+  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=30'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=30-diag'));
   assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('max-size=-1'));
 });
 

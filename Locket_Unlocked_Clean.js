@@ -608,8 +608,8 @@
                 {
                     section: "🎨 Decorative by Locket",
                     items: [
-                        { overlay_id: "caption:facebook_tien_thuong", source: "remote", caption: { background: { colors: ["#1877F2", "#0A4DB5"] }, icon: { data: "💙", type: "emoji" }, max_lines: 1, text: "fb.com/tien.thuong.674774", text_color: "#FFFFFF", type: "static_content" } },
-                        { overlay_id: "caption:tiktok_tin_thuong49", source: "remote", caption: { background: { colors: ["#000000", "#FE2C55"] }, icon: { data: "🎵", type: "emoji" }, max_lines: 1, text: "TikTok: @tin.thuong49", text_color: "#FFFFFF", type: "static_content" } },
+                        { overlay_id: "caption:facebook_tien_thuong", source: "remote", caption: { background: { colors: ["#1877F2", "#0A4DB5"] }, icon: { data: "💙", type: "emoji" }, max_lines: 1, text: "FB Tiến Thương", text_color: "#FFFFFF", type: "static_content" } },
+                        { overlay_id: "caption:tiktok_tin_thuong49", source: "remote", caption: { background: { colors: ["#000000", "#FE2C55"] }, icon: { data: "🎵", type: "emoji" }, max_lines: 1, text: "TikTok tin thuong49", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:up_locket_tien_thuong", source: "remote", caption: { background: { colors: ["#FB7185", "#E11D48"] }, icon: { data: "📸", type: "emoji" }, max_lines: 1, text: "Up locket Tiến Thương", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:tien_thuong_lam_ho_bai_tap_cntt", source: "remote", caption: { background: { colors: ["#0284C7", "#0369A1"] }, icon: { data: "💻", type: "emoji" }, max_lines: 1, text: "Tiến Thương nhận làm hộ bài tập ngành cntt", text_color: "#FFFFFF", type: "static_content" } },
                         { overlay_id: "caption:cuccuc", source: "remote", caption: { background: { colors: ["#FACC15", "#EAB308"] }, icon: { data: "🐥", type: "emoji" }, max_lines: 1, text: "Cuccuc", text_color: "#713F12", type: "static_content" } },
