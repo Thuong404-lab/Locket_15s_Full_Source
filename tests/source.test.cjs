@@ -47,7 +47,7 @@ test('compatible module enables all four scripts without template substitution',
   assert.equal(lines.length, 4);
   for (const line of lines) {
     assert.ok(line.includes('argument="enabled=true"'));
-    assert.match(line, /script-path=[^,\s]+\?v=31(?:,|$)/);
+    assert.match(line, /script-path=[^,\s]+\?v=32(?:,|$)/);
     const file = new URL(line.match(/script-path=([^,\s]+)/)[1]).pathname.split('/').pop();
     const argument = line.match(/argument="([^"]+)"/)[1];
     const input = { body: '{"state":"UPDATE","entries":{},"subscriber":{"subscriptions":{},"entitlements":{}}}', requestBody: '{"country_code":"vn"}', now: 1798182000000 };
@@ -266,7 +266,7 @@ test('all six requested captions retain their emoji', () => {
 test('six personal captions lead the love section and all original captions remain intact', () => {
   const sections = JSON.parse(remoteConfig().entries.overlay_items);
   assert.equal(sections.length, 10);
-  assert.equal(sections.flatMap((section) => section.items).length, 282);
+  assert.equal(sections.flatMap((section) => section.items).length, 280);
   const index = sections.findIndex(section => section.section === '🎨 Tình yêu & Cơm chó 💕');
   assert.ok(index >= 0);
   assert.equal(sections[index - 1].section, '🎨 Decorative by Locket');
@@ -277,9 +277,7 @@ test('six personal captions lead the love section and all original captions rema
   ]);
   const decIndex = sections.findIndex(section => section.section === '🎨 Decorative by Locket');
   assert.ok(decIndex >= 0);
-  assert.deepEqual(sections[decIndex].items.slice(0, 11).map(item => item.caption.text), [
-    'FB Tiến Thương',
-    'TikTok @tin.thuong49',
+  assert.deepEqual(sections[decIndex].items.slice(0, 9).map(item => item.caption.text), [
     'Up locket Tiến Thương',
     'Tiến Thương nhận làm hộ bài tập ngành cntt',
     'Cuccuc',
@@ -292,7 +290,7 @@ test('six personal captions lead the love section and all original captions rema
   ]);
   assert.ok(sections.flatMap((section) => section.items).every((item) => !item.overlay_id.startsWith('caption:priority_')));
   // Digest captured from RC v2 before the addition: preserves every old field and its order.
-  const originalSections = sections.map((section, i) => i === index ? { ...section, items: section.items.slice(6) } : i === decIndex ? { ...section, items: section.items.slice(11, 17) } : section);
+  const originalSections = sections.map((section, i) => i === index ? { ...section, items: section.items.slice(6) } : i === decIndex ? { ...section, items: section.items.slice(9, 15) } : section);
   assert.equal(createHash('sha256').update(JSON.stringify(originalSections)).digest('hex'),
     '239cfe2951f511aaac6c4e439522748d0a06f93ddc88eba1ac954d230c90d240');
 });
@@ -313,7 +311,7 @@ test('matching project works with SDK user agent or missing headers', () => {
   for (const headers of [{ 'User-Agent': 'FirebaseRemoteConfig/12.0' }, {}]) {
     const result = remoteConfig({ headers, body: '{"state":"UPDATE","entries":{"camera":"{\\"max_duration\\":3}"}}' });
     assert.equal(JSON.parse(result.entries.camera).max_duration, 15);
-    assert.equal(JSON.parse(result.entries.overlay_items).flatMap((section) => section.items).length, 282);
+    assert.equal(JSON.parse(result.entries.overlay_items).flatMap((section) => section.items).length, 280);
     assert.equal(result.entries.video_sound_enabled, 'true');
   }
 });
@@ -322,7 +320,7 @@ test('request query does not prevent matching and diagnostics omit query secrets
   const logs = [];
   const result = remoteConfig({ url: 'https://firebaseremoteconfig.googleapis.com/v1/projects/locket-4252a/namespaces/firebase:fetch?key=mock-secret', logs });
   assert.equal(JSON.parse(result.entries.camera).max_duration, 15);
-  assert.ok(logs.some((line) => line.includes('[Locket RC v13] response rewritten') && line.includes('captions=282')));
+  assert.ok(logs.some((line) => line.includes('[Locket RC v13] response rewritten') && line.includes('captions=280')));
   assert.ok(logs.every((line) => !line.includes('mock-secret')));
 });
 
@@ -346,7 +344,7 @@ test('cached states NO_CHANGE, EMPTY_CONFIG and NO_TEMPLATE are enforced to UPDA
     const parsed = JSON.parse(res.body);
     assert.equal(parsed.state, 'UPDATE');
     assert.equal(JSON.parse(parsed.entries.camera).max_duration, 15);
-    assert.equal(JSON.parse(parsed.entries.overlay_items).flatMap(s => s.items).length, 282);
+    assert.equal(JSON.parse(parsed.entries.overlay_items).flatMap(s => s.items).length, 280);
     assert.ok(logs.some((line) => line.includes('[Locket RC v13] response rewritten')));
   }
 });
@@ -505,7 +503,7 @@ test('optional diagnostic module activates only the two existing RC rules and in
   for (const line of lines) {
     const scriptUrl = new URL(line.match(/script-path=([^,\s]+)/)[1]);
     assert.equal(scriptUrl.origin, 'https://raw.githubusercontent.com');
-    assert.equal(scriptUrl.search, '?v=31-diag');
+    assert.equal(scriptUrl.search, '?v=32-diag');
     const file = scriptUrl.pathname.split('/').pop();
     const notifications = [];
     const argument = line.match(/argument="([^"]+)"/)[1];
@@ -527,7 +525,7 @@ test('config notifications are opt-in and leave rewrite output unchanged', () =>
     assert.deepEqual(execute(file, { ...diagnosticInput, argument: 'enabled=true&diagnostics=true', notification: { post: (...args) => notifications.push(args) } }), expected);
     assert.equal(notifications.length, 1);
     assert.match(notifications[0][1], /rewritten/);
-    if (file === 'Locket_Unlocked_Clean.js') assert.match(notifications[0][2], /camera=15s.*captions=282/);
+    if (file === 'Locket_Unlocked_Clean.js') assert.match(notifications[0][2], /camera=15s.*captions=280/);
   }
 });
 
@@ -919,10 +917,10 @@ test('v27 regression: dynamic RevenueCat dates, no Attention field, templateVers
   for (const cfg of ['Locket_15s.conf', 'Locket_15s_Direct.conf', 'Locket_15s.sgmodule', 'Locket_15s.plugin', 'Locket_15s.snippet', 'Locket_15s.stoverride']) {
     const txt = read(cfg);
     assert.ok(!txt.includes('?v=26') && !txt.includes('?v=27'), `${cfg} still references old version`);
-    assert.ok(txt.includes('?v=31'), `${cfg} should reference v=31`);
+    assert.ok(txt.includes('?v=32'), `${cfg} should reference v=32`);
   }
-  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=31'));
-  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=31-diag'));
+  assert.ok(read('Locket_15s.snippet').includes('script-request-body https://raw.githubusercontent.com/Thuong404-lab/Locket_15s_Full_Source/main/Locket_rc_us.js?v=32'));
+  assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('?v=32-diag'));
   assert.ok(read('Locket_RC_Diagnostics.sgmodule').includes('max-size=-1'));
 });
 
